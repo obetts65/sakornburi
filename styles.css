@@ -248,3 +248,112 @@ address span{line-height:1.7;color:var(--ivory-2);font-size:14.5px}
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
+
+/* ---------- languages: Thai first, English, Chinese ---------- */
+html.i18n-pending body{visibility:hidden}
+html[data-lang="th"]{--serif:"Trirong","Cormorant Garamond",Georgia,serif;
+  --sans:"Prompt","Jost",-apple-system,"Segoe UI",sans-serif}
+html[data-lang="zh"]{--serif:"Noto Serif SC","Cormorant Garamond",Georgia,serif;
+  --sans:"Noto Sans SC","Jost",-apple-system,"Segoe UI",sans-serif}
+/* Thai and Chinese have no uppercase, and wide tracking breaks Thai
+   vowels and tone marks: calm the eyebrow treatment down. */
+html[data-lang="th"] :is(.eyebrow,.brand-tx b,.brand-tx small,.nav nav a,.btn,footer,
+  .chips li,.stay-tab small,.facts-line,.hours span,.menus-head p,.menu-card figcaption,
+  .textlink,.stay-tx .num,.lb-bar .count),
+html[data-lang="zh"] :is(.eyebrow,.brand-tx small,.nav nav a,.btn,footer,
+  .chips li,.stay-tab small,.facts-line,.hours span,.menus-head p,.menu-card figcaption,
+  .textlink,.lb-bar .count){
+  letter-spacing:.02em;text-transform:none}
+html[data-lang="zh"] :is(.eyebrow,.nav nav a,.btn){letter-spacing:.14em}
+html[data-lang="th"] h1,html[data-lang="th"] h2,html[data-lang="th"] h3{line-height:1.28;letter-spacing:0}
+html[data-lang="zh"] h1,html[data-lang="zh"] h2,html[data-lang="zh"] h3{line-height:1.18;letter-spacing:.02em}
+html[data-lang="th"] p{line-height:1.85}
+html[data-lang="th"] :is(h1 em,h2 em,.hero-copy .sub,.lb-bar .cap){font-style:normal}
+html[data-lang="th"] .hero-copy h1{text-transform:none;letter-spacing:0;font-weight:600}
+html[data-lang="th"] .brand-tx b{font-size:20px}
+html[data-lang="th"] .eyebrow{font-size:12.5px}
+html[data-lang="th"] .btn{font-size:13px}
+html[data-lang="th"] .facts-line{line-height:1.9;font-size:12px}
+html[data-lang="th"] .stay-tab small{font-size:11px}
+html[data-lang="th"] .hours span,html[data-lang="th"] .menus-head p{font-size:12px}
+html[data-lang="th"] footer{font-size:11px}
+html[data-lang="zh"] .hero-copy .sub{font-style:normal}
+
+/* glass language switcher, always in the header */
+.lang-switch{display:flex;flex:none;gap:2px;padding:3px;border-radius:999px;
+  background:rgba(10,22,16,.38);border:1px solid rgba(255,255,255,.32);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.lang-switch button{appearance:none;border:0;cursor:pointer;color:var(--ivory-2);
+  background:transparent;border-radius:999px;padding:7px 11px;min-height:34px;
+  font-family:"Prompt","Noto Sans SC","Jost",sans-serif;font-size:12px;font-weight:500;
+  line-height:1;transition:.25s}
+.lang-switch button:hover{color:#fff;background:rgba(255,255,255,.14)}
+.lang-switch button.on{background:linear-gradient(180deg,#fffdf6,#efe6d3);color:#173024;
+  box-shadow:0 4px 14px rgba(4,12,8,.3),inset 0 1px 0 #fff}
+
+/* ---------- tablet / Galaxy Z Fold unfolded, then narrow cover ----------
+   Unfolded Fold is near-square tablet width: keep the two-column
+   glass compositions, selector tabs on top. Closed cover is very
+   narrow and tall: logo, name, language and burger all stay usable. */
+@media (max-width:1120px){
+  .nav nav,.nav-book{display:none}
+  .burger{display:flex}
+}
+@media (min-width:701px) and (max-width:900px){
+  .cafe-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .contact-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .stay-detail{grid-template-columns:minmax(0,42%) 1fr;gap:22px}
+  .stay-photo{min-height:320px;height:auto}
+  .stay-tx{padding:6px 6px 6px 0}
+  .panel{padding:28px}
+  .tiles{grid-template-columns:repeat(4,1fr)}
+  .estate-cols{grid-template-columns:repeat(3,1fr);gap:20px}
+  .masonry{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:700px){
+  .cafe-grid,.contact-grid{grid-template-columns:1fr}
+  .stay-detail{grid-template-columns:1fr}
+  .estate-cols{grid-template-columns:1fr}
+  .masonry{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:430px){
+  .nav{left:8px;right:8px;top:8px;gap:7px;padding:8px 9px;border-radius:18px}
+  .brand{gap:8px;min-width:0}
+  .brand-logo{width:38px;height:38px}
+  .brand-tx b{font-size:13px;letter-spacing:.1em;white-space:nowrap}
+  html[data-lang="th"] .brand-tx b{font-size:17px;letter-spacing:0}
+  .lang-switch button{padding:7px 8px;min-height:36px;font-size:11.5px}
+  .burger{width:40px;height:40px;flex:none}
+  .menu{inset:70px 8px auto}
+  .menu nav a{font-size:30px;padding:10px 4px}
+  main{padding-left:12px;padding-right:12px}
+  .chips li{padding:8px 12px}
+  .tile-tx b{font-size:19px}
+  .stay-tab{min-height:60px}
+  .btn{min-height:46px}
+}
+@media (max-width:365px){
+  .brand-tx b{font-size:11.5px;letter-spacing:.06em}
+  html[data-lang="th"] .brand-tx b{font-size:16px}
+  .brand-logo{width:35px;height:35px}
+  .lang-switch button{padding:7px 6.5px}
+  .hero-copy h1{font-size:clamp(38px,11.5vw,54px)}
+  html[data-lang="th"] .hero-copy h1{font-size:clamp(44px,14vw,60px)}
+  .chips li{font-size:10.5px}
+  html[data-lang="th"] .chips li{font-size:11.5px}
+}
+
+/* Thai tone marks need taller lines, so reclaim the space from the
+   crest, gaps and tiles rather than letting home scroll. */
+html[data-lang="th"] .home,html[data-lang="zh"] .home{gap:clamp(12px,2.4vh,26px)}
+html[data-lang="th"] .crest{width:clamp(72px,10.5svh,98px);margin-bottom:9px}
+html[data-lang="zh"] .crest{width:clamp(76px,11svh,102px)}
+html[data-lang="th"] .hero-copy h1{margin-top:6px}
+html[data-lang="th"] .hero-copy .lede{margin-top:6px}
+html[data-lang="th"] .chips,html[data-lang="zh"] .chips{margin-top:13px}
+html[data-lang="th"] .tile{height:clamp(126px,18.5vh,176px)}
+html[data-lang="zh"] .tile{height:clamp(132px,19.5vh,182px)}
+@media (max-width:640px){
+  html[data-lang="th"] .crest{width:clamp(56px,8.2svh,70px)}
+  html[data-lang="th"] .tile,html[data-lang="zh"] .tile{height:clamp(88px,12.5svh,110px)}
+}

@@ -39,75 +39,36 @@ const IMAGES = {
 
 /* Gallery: every real photograph with a known URL today.
    The 47 Wix gallery originals drop straight into this array
-   ({src, alt} entries) when Oliver exports them from Wix Media Manager. */
+   ({src, size} entries) when Oliver exports them from Wix Media
+   Manager. Captions in all three languages live in translations.js. */
 const GALLERY = [
-  { key: "sunsetLg", alt: "Dokkrai Reservoir from the villa at Sakornburi", size: "wide" },
-  { key: "suite",    alt: "Private suite in the house at Sakornburi", size: "tall" },
-  { key: "mansionLg",alt: "The private pool mansion at Sakornburi", size: "wide" },
-  { key: "gardens",  alt: "Landscaped gardens at Sakornburi", size: "tall" },
-  { key: "cafeCard", alt: "Coffee and Thai tea at the Sakornburi cafe", size: "half" },
-  { key: "overview", alt: "Sakornburi resort overview, Dokkrai Reservoir", size: "half" },
-  { key: "room02",   alt: "Room in the lakeview villa, ground floor", size: "tall" },
-  { key: "room03",   alt: "Room in the lakeview villa, second floor", size: "tall" },
-  { key: "cafe",     alt: "The gardens at Sakornburi", size: "tall" },
-  { key: "hero",     alt: "The pools at Sakornburi", size: "half" },
-  { key: "room05",   alt: "Villa bedroom for up to three guests", size: "half" },
-  { key: "pools",    alt: "Sakornburi, Rayong", size: "std" },
-  { key: "dormA",    alt: "Shared dormitory at Sakornburi", size: "std" },
-  { key: "dormB",    alt: "Shared dormitory at Sakornburi", size: "std" }
+  { key: "sunsetLg", size: "wide" },
+  { key: "suite", size: "tall" },
+  { key: "mansionLg", size: "wide" },
+  { key: "gardens", size: "tall" },
+  { key: "cafeCard", size: "half" },
+  { key: "overview", size: "half" },
+  { key: "room02", size: "tall" },
+  { key: "room03", size: "tall" },
+  { key: "cafe", size: "tall" },
+  { key: "hero", size: "half" },
+  { key: "room05", size: "half" },
+  { key: "pools", size: "std" },
+  { key: "dormA", size: "std" },
+  { key: "dormB", size: "std" }
 ];
 
-/* Accommodation. Airbnb URLs verified 13/12/2026 by clicking each Wix
-   button and reading the landing listing.
-   Dormitories are LINE-only. No prices exist on the source site. */
+/* Accommodation structure and booking links only; names, facts and
+   descriptions in Thai, English and Chinese live in translations.js.
+   Airbnb URLs verified 13/12/2026 by clicking each Wix button and
+   reading the landing listing. Dormitories are LINE-only.
+   No prices exist on the source site. */
 const STAYS = [
-  {
-    id: "01", name: "Private Lakeview Villa", img: "mansion",
-    alt: "The private lakeview villa and pool at Sakornburi",
-    facts: ["4 bedrooms", "19 acres of gardens", "Private pool", "Elevator"],
-    text: "Luxury 4BR lakeview villa set within 19 acres of private tropical gardens at Dreamland Rayong. Enjoy uninterrupted views of Dokkrai Reservoir from two expansive terraces, a private pool, outdoor bathtub, and indoor & outdoor kitchens. Features include elevator, elegant dining spaces, multiple lounges, and private parking. Access to an on-site café and additional pools. Just 25 minutes from Rayong city — ideal for refined group escapes.",
-    airbnb: "https://www.airbnb.com/rooms/1664265243351324211"
-  },
-  {
-    id: "02", name: "Room in Lakeview Villa", img: "room02",
-    alt: "Ground floor king bedroom in the lakeview villa",
-    facts: ["Ground floor", "King bed", "En-suite", "Direct pool access"],
-    text: "Private ground floor bedroom with king-size bed and en-suite bathroom, offering direct access to the pool area. Enjoy full use of the villa’s shared spaces, including indoor and outdoor kitchens, dining areas, terraces, and tropical gardens. Set within the peaceful Dreamland Rayong estate, with on-site staff available. Ideal for couples seeking comfort, privacy, and a relaxed villa experience.",
-    airbnb: "https://www.airbnb.com/rooms/1664293736736085000"
-  },
-  {
-    id: "03", name: "Room in Lakeview Villa", img: "room03",
-    alt: "Second floor king bedroom in the lakeview villa",
-    facts: ["Second floor", "King bed", "En-suite", "Shared terraces & pool"],
-    text: "Private second-floor bedroom with a king-size bed and en-suite bathroom, offering a quiet and elevated stay within the villa. Enjoy access to all shared spaces, including indoor and outdoor kitchens, dining areas, terraces, pool, and tropical gardens. Located within the peaceful Dreamland Rayong estate, with on-site staff available. Ideal for couples seeking comfort, privacy, and a relaxed villa experience.",
-    airbnb: "https://www.airbnb.com/rooms/1664298157886167808"
-  },
-  {
-    id: "04", name: "Room in Lakeview Villa", img: "room04",
-    alt: "Third floor king bedroom with lake views",
-    facts: ["Third floor", "King bed", "En-suite", "Lake views"],
-    text: "Private third-floor bedroom with a king-size bed and en-suite bathroom, featuring beautiful lake views directly from the bedroom window. Enjoy access to all shared spaces, including indoor and outdoor kitchens, dining areas, terraces, pool, and tropical gardens. Located within the peaceful Dreamland Rayong estate, with on-site staff available. Ideal for couples seeking comfort, privacy, and a scenic villa experience.",
-    airbnb: "https://www.airbnb.com/rooms/1664301462109218717"
-  },
-  {
-    id: "05", name: "Room in Lakeview Villa", img: "room05",
-    alt: "Villa bedroom with king and single beds",
-    facts: ["King + single", "Up to 3 guests", "En-suite"],
-    text: "Private bedroom with one king-size bed and one single bed, comfortably accommodating up to 3 guests. Includes a private en-suite bathroom and access to all shared villa spaces, including indoor and outdoor kitchens, dining areas, terraces, pool, and tropical gardens. Located within the peaceful Dreamland Rayong estate, with on-site staff available. Ideal for small groups or families seeking a relaxed villa experience.",
-    airbnb: "https://www.airbnb.com/rooms/1664304652461185129"
-  },
-  {
-    id: "06", name: "Bed in Dormitory A", img: "dormA",
-    alt: "Shared dormitory A at Sakornburi",
-    facts: ["Shared dormitory", "Shared bathrooms", "Café & pools"],
-    text: "Comfortable bed in a shared dormitory set within the peaceful Dreamland Rayong estate. Surrounded by tropical gardens, the space offers a relaxed and social atmosphere ideal for solo travellers. Guests have access to shared bathroom facilities, open seating areas, and an on-site café, along with multiple pools across the property. A quiet escape just 25 minutes from Rayong city, perfect for a laid-back stay close to nature.",
-    airbnb: null
-  },
-  {
-    id: "07", name: "Bed in Dormitory B", img: "dormB",
-    alt: "Shared dormitory B at Sakornburi",
-    facts: ["Shared dormitory", "Shared bathrooms", "Café & pools"],
-    text: "Comfortable bed in a shared dormitory set within the peaceful Dreamland Rayong estate. Surrounded by tropical gardens, the space offers a relaxed and social atmosphere ideal for solo travellers. Guests have access to shared bathroom facilities, open seating areas, and an on-site café, along with multiple pools across the property. A quiet escape just 25 minutes from Rayong city, perfect for a laid-back stay close to nature.",
-    airbnb: null
-  }
+  { id: "01", img: "mansion", airbnb: "https://www.airbnb.com/rooms/1664265243351324211" },
+  { id: "02", img: "room02", airbnb: "https://www.airbnb.com/rooms/1664293736736085000" },
+  { id: "03", img: "room03", airbnb: "https://www.airbnb.com/rooms/1664298157886167808" },
+  { id: "04", img: "room04", airbnb: "https://www.airbnb.com/rooms/1664301462109218717" },
+  { id: "05", img: "room05", airbnb: "https://www.airbnb.com/rooms/1664304652461185129" },
+  { id: "06", img: "dormA", airbnb: null },
+  { id: "07", img: "dormB", airbnb: null }
 ];

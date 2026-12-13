@@ -1,10 +1,16 @@
-/* Sakornburi — glass screens: menu, stay selector, lightbox.
-   Image sources and listings live in assets.js. */
+/* Sakornburi — glass screens: language, menu, stay selector, lightbox.
+   Thai by default; the visitor's choice is remembered. Strings live
+   in translations.js, image sources and links in assets.js. */
 (function () {
   "use strict";
   const $ = (s, c) => (c || document).querySelector(s);
   const $$ = (s, c) => [...(c || document).querySelectorAll(s)];
   $$("img[data-img]").forEach(img => { img.src = IMAGES[img.dataset.img] || ""; });
+
+  let lang = document.documentElement.dataset.lang;
+  if (!I18N[lang]) lang = "th";
+  let t = I18N[lang];
+  const renderers = [];   /* dynamic sections re-render on switch */
 
   const burger = $(".burger"), menu = $(".menu");
   if (burger && menu) burger.addEventListener("click", () => {
@@ -16,12 +22,12 @@
 
   /* ---------- lightbox ---------- */
   const lb = document.createElement("div");
-  lb.className = "lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Photograph viewer");
-  lb.innerHTML = `<button class="lb-btn lb-close" aria-label="Close">✕</button>
+  lb.className = "lightbox"; lb.setAttribute("role", "dialog");
+  lb.innerHTML = `<button class="lb-btn lb-close" data-lb="close">✕</button>
     <div class="lb-stage"><img alt=""></div>
     <div class="lb-bar"><span class="cap"></span><span class="count"></span>
-    <button class="lb-btn" data-d="-1" aria-label="Previous">←</button>
-    <button class="lb-btn" data-d="1" aria-label="Next">→</button></div>`;
+    <button class="lb-btn" data-d="-1" data-lb="previous">←</button>
+    <button class="lb-btn" data-d="1" data-lb="next">→</button></div>`;
   document.body.appendChild(lb);
   const lbImg = $("img", lb), lbCap = $(".cap", lb), lbCount = $(".count", lb);
   let items = [], idx = 0;
@@ -56,26 +62,27 @@
   }, { passive: true });
   const bindGroup = sel => {
     const els = $$(sel); if (!els.length) return;
-    const list = els.map(el => { const i = $("img", el); return { src: i.src, alt: i.alt }; });
-    els.forEach((el, i) => el.addEventListener("click", () => open(list, i)));
+    els.forEach((el, i) => el.addEventListener("click", () =>
+      open(els.map(e => { const j = $("img", e); return { src: j.src, alt: j.alt }; }), i)));
   };
 
   /* ---------- accommodation selector: all 7 stays, one screen ---------- */
   const tabs = $("#stay-tabs"), detail = $("#stay-detail");
   if (tabs && detail) {
-    const SHORT = { "01": ["The Villa", "4 bedrooms"], "02": ["Villa Room", "Ground floor"],
-      "03": ["Villa Room", "Second floor"], "04": ["Villa Room", "Third floor"],
-      "05": ["Villa Room", "Up to 3 guests"], "06": ["Dormitory A", "Shared"],
-      "07": ["Dormitory B", "Shared"] };
-    tabs.innerHTML = STAYS.map((s, i) => `
-      <button class="stay-tab" role="tab" id="tab-${s.id}" aria-controls="stay-detail"
-        aria-selected="false" tabindex="${i ? -1 : 0}" data-i="${i}">
-        <img src="${IMAGES[s.img]}" alt="" loading="lazy">
-        <span><b>${SHORT[s.id][0]}</b><small>${SHORT[s.id][1]}</small></span>
-      </button>`).join("");
-    const btns = $$(".stay-tab", tabs);
+    let current = Math.max(0, STAYS.findIndex(s => location.hash === "#stay-" + s.id));
+    const renderStays = () => {
+      tabs.innerHTML = STAYS.map((s, i) => `
+        <button class="stay-tab" role="tab" id="tab-${s.id}" aria-controls="stay-detail"
+          aria-selected="${i === current}" tabindex="${i === current ? 0 : -1}" data-i="${i}">
+          <img src="${IMAGES[s.img]}" alt="" loading="lazy">
+          <span><b>${t.stays[s.id].tab[0]}</b><small>${t.stays[s.id].tab[1]}</small></span>
+        </button>`).join("");
+      $$(".stay-tab", tabs).forEach((b, i) => b.addEventListener("click", () => select(i)));
+      select(current);
+    };
     const select = (i, focus) => {
-      const s = STAYS[i];
+      current = i;
+      const s = STAYS[i], c = t.stays[s.id], btns = $$(".stay-tab", tabs);
       btns.forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
       if (focus) btns[i].focus();
       btns[i].scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -84,37 +91,69 @@
       detail.setAttribute("aria-labelledby", "tab-" + s.id);
       detail.innerHTML = `
         <article class="stay-detail" id="stay-${s.id}">
-          <figure class="stay-photo"><img src="${s.id === "01" ? IMAGES.mansionLg : IMAGES[s.img]}" alt="${s.alt}"></figure>
+          <figure class="stay-photo"><img src="${s.id === "01" ? IMAGES.mansionLg : IMAGES[s.img]}" alt="${c.alt}"></figure>
           <div class="stay-tx">
             <span class="num">— ${s.id} / 07</span>
-            <h2>${s.name}</h2>
-            <p class="facts-line">${s.facts.join('<span aria-hidden="true"> · </span>')}</p>
-            <p>${s.text}</p>
+            <h2>${c.name}</h2>
+            <p class="facts-line">${c.facts.join('<span aria-hidden="true"> · </span>')}</p>
+            <p>${c.text}</p>
             <div class="stay-ctas">
-              <a class="btn btn-ivory" href="${LINE_URL}" target="_blank" rel="noopener">Book on LINE</a>
-              ${s.airbnb ? `<a class="btn btn-glass" href="${s.airbnb}" target="_blank" rel="noopener">View on Airbnb</a>` : ""}
+              <a class="btn btn-ivory" href="${LINE_URL}" target="_blank" rel="noopener">${t.ui.bookLine}</a>
+              ${s.airbnb ? `<a class="btn btn-glass" href="${s.airbnb}" target="_blank" rel="noopener">${t.ui.viewAirbnb}</a>` : ""}
             </div>
           </div>
         </article>`;
       const ph = $(".stay-photo", detail), img = $("img", ph);
       ph.addEventListener("click", () => open([{ src: img.src, alt: img.alt }], 0));
     };
-    btns.forEach((b, i) => b.addEventListener("click", () => select(i)));
     tabs.addEventListener("keydown", e => {
-      const cur = btns.findIndex(b => b.getAttribute("aria-selected") === "true");
       const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      if (d) { e.preventDefault(); select((cur + d + btns.length) % btns.length, true); }
+      if (d) { e.preventDefault(); select((current + d + STAYS.length) % STAYS.length, true); }
     });
-    const fromHash = STAYS.findIndex(s => location.hash === "#stay-" + s.id);
-    select(fromHash >= 0 ? fromHash : 0);
+    renderers.push(renderStays);
   }
 
   /* ---------- gallery ---------- */
   const gal = $("#masonry");
   if (gal) {
     gal.innerHTML = GALLERY.map(g =>
-      `<figure class="${g.size || "std"}"><img src="${g.src || IMAGES[g.key]}" alt="${g.alt}" loading="lazy"></figure>`).join("");
+      `<figure class="${g.size || "std"}"><img src="${g.src || IMAGES[g.key]}" alt="" loading="lazy"></figure>`).join("");
     bindGroup("#masonry figure");
+    renderers.push(() => $$("#masonry img").forEach((img, i) => img.alt = t.galleryAlts[i] || ""));
   }
   bindGroup(".menu-card");
+
+  /* ---------- language: Thai first, choice remembered ---------- */
+  const apply = code => {
+    lang = I18N[code] ? code : "th"; t = I18N[lang];
+    document.documentElement.dataset.lang = lang;
+    document.documentElement.lang = t.htmlLang;
+    $$("[data-i18n]").forEach(el => el.textContent = t.ui[el.dataset.i18n] ?? "");
+    $$("[data-i18n-html]").forEach(el => el.innerHTML = t.ui[el.dataset.i18nHtml] ?? "");
+    $$("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t.ui[el.dataset.i18nAria] ?? ""));
+    $$("[data-i18n-alt]").forEach(el => el.alt = t.ui[el.dataset.i18nAlt] ?? "");
+    $$("[data-i18n-title]").forEach(el => el.title = t.ui[el.dataset.i18nTitle] ?? "");
+    const meta = t.meta[document.body.dataset.page];
+    if (meta) {
+      document.title = meta[0];
+      const set = (sel, v) => { const el = $(sel); if (el) el.setAttribute("content", v); };
+      set('meta[name="description"]', meta[1]);
+      set('meta[property="og:title"]', meta[0]);
+      set('meta[property="og:description"]', meta[1]);
+      set('meta[property="og:site_name"]', t.ui.brand);
+    }
+    lb.setAttribute("aria-label", t.ui.viewer);
+    $$("[data-lb]", lb).forEach(b => b.setAttribute("aria-label", t.ui[b.dataset.lb]));
+    $$("[data-set-lang]").forEach(b => {
+      const on = b.dataset.setLang === lang;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    });
+    renderers.forEach(fn => fn());
+    document.documentElement.classList.remove("i18n-pending");
+  };
+  $$("[data-set-lang]").forEach(b => b.addEventListener("click", () => {
+    try { localStorage.setItem("sakornburi-lang", b.dataset.setLang); } catch (e) {}
+    apply(b.dataset.setLang);
+  }));
+  apply(lang);
 })();

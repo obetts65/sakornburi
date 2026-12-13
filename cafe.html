@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="th">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Cafe — Sakornburi, Rayong</title>
-<meta name="description" content="Thai tea, coffee, homemade pizza and Mediterranean-inspired flavours above Dokkrai Reservoir. Open every day 08:00 to 18:00.">
+<script>try{var l=localStorage.getItem("sakornburi-lang");if(!["th","en","zh"].includes(l))l="th";document.documentElement.dataset.lang=l;document.documentElement.lang={th:"th",en:"en-GB",zh:"zh-CN"}[l];if(l!=="th"){document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending")},1600)}}catch(e){document.documentElement.dataset.lang="th"}</script>
+<title>คาเฟ่ — สาครบุรี ระยอง</title>
+<meta name="description" content="ชาไทย กาแฟ พิซซ่าโฮมเมด และรสชาติสไตล์เมดิเตอร์เรเนียน เหนืออ่างเก็บน้ำดอกกราย เปิดทุกวัน 08:00 ถึง 18:00">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Sakornburi">
-<meta property="og:title" content="The Cafe — Sakornburi, Rayong">
-<meta property="og:description" content="Thai tea, coffee, homemade pizza and Mediterranean-inspired flavours above Dokkrai Reservoir. Open every day 08:00 to 18:00.">
+<meta property="og:site_name" content="สาครบุรี">
+<meta property="og:title" content="คาเฟ่ — สาครบุรี ระยอง">
+<meta property="og:description" content="ชาไทย กาแฟ พิซซ่าโฮมเมด และรสชาติสไตล์เมดิเตอร์เรเนียน เหนืออ่างเก็บน้ำดอกกราย เปิดทุกวัน 08:00 ถึง 18:00">
 <meta property="og:image" content="https://static.wixstatic.com/media/71b7f4_07bad81d2027488f88fd6f7db9deef14~mv2.jpg/v1/fill/w_980,h_735,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/Sakornburi%20Resort%20Calm%20Overview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#13231b">
@@ -16,40 +17,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://static.wixstatic.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Trirong:wght@400;500;600&family=Prompt:wght@300;400;500&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body class="">
+<body class="" data-page="cafe">
 <div class="bg-fixed" aria-hidden="true"><img data-img="cafeInteriorLg" alt="" fetchpriority="high"><span class="bg-scrim"></span></div>
 <header class="nav glass">
-  <a class="brand" href="index.html"><img class="brand-logo" src="logo.png" alt="" width="44" height="44"><span class="brand-tx"><b>Sakornburi</b><small>Rayong · Thailand</small></span></a>
-  <nav aria-label="Main"><a href="index.html">Home</a><a href="accommodation.html">Accommodation</a><a href="cafe.html" aria-current="page">Cafe</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav>
-  <a class="btn btn-ivory nav-book" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book Now</a>
-  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  <a class="brand" href="index.html"><img class="brand-logo" src="logo.png" alt="" width="44" height="44"><span class="brand-tx"><b data-i18n="brand">สาครบุรี</b><small data-i18n="brandSmall">ระยอง · ประเทศไทย</small></span></a>
+  <nav data-i18n-aria="mainNav" aria-label="เมนูหลัก"><a href="index.html" data-i18n="navHome">หน้าแรก</a><a href="accommodation.html" data-i18n="navStay">ที่พัก</a><a href="cafe.html" aria-current="page" data-i18n="navCafe">คาเฟ่</a><a href="gallery.html" data-i18n="navGallery">แกลเลอรี</a><a href="contact.html" data-i18n="navContact">ติดต่อเรา</a></nav>
+  <div class="lang-switch" role="group" data-i18n-aria="language" aria-label="เลือกภาษา"><button type="button" data-set-lang="th">ไทย</button><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="zh">中文</button></div>
+  <a class="btn btn-ivory nav-book" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener" data-i18n="bookNow">จองเลย</a>
+  <button class="burger" data-i18n-aria="menu" aria-label="เมนู" aria-expanded="false"><span></span><span></span></button>
 </header>
-<div class="menu" aria-hidden="true"><nav aria-label="Menu"><a href="index.html">Home<i>01</i></a><a href="accommodation.html">Accommodation<i>02</i></a><a href="cafe.html">Cafe<i>03</i></a><a href="gallery.html">Gallery<i>04</i></a><a href="contact.html">Contact<i>05</i></a></nav><a class="btn btn-ivory" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book on LINE</a></div>
+<div class="menu" aria-hidden="true"><nav data-i18n-aria="menu" aria-label="เมนู"><a href="index.html"><span data-i18n="navHome">หน้าแรก</span><i>01</i></a><a href="accommodation.html"><span data-i18n="navStay">ที่พัก</span><i>02</i></a><a href="cafe.html"><span data-i18n="navCafe">คาเฟ่</span><i>03</i></a><a href="gallery.html"><span data-i18n="navGallery">แกลเลอรี</span><i>04</i></a><a href="contact.html"><span data-i18n="navContact">ติดต่อเรา</span><i>05</i></a></nav><a class="btn btn-ivory" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener" data-i18n="bookLine">จองผ่าน LINE</a></div>
 <main class="screen page">
   <div class="cafe-grid">
     <section class="panel glass">
-      <p class="eyebrow">Coffee Talk</p>
-      <h1>The Artisanal <em>Cafe</em></h1>
-      <p class="lede">A tranquil air-conditioned cafe: tea, Thai tea, coffee and Mediterranean-inspired flavours, alongside restaurants with diverse menus and delicious homemade pizza.</p>
-      <p>A quiet retreat where you can pause, reflect, and savour the views of the reservoir below.</p>
-      <div class="hours glass-in"><b>08:00–18:00</b><span>Opening hours · every day</span></div>
+      <p class="eyebrow" data-i18n="cafeEyebrow">กาแฟและบทสนทนา</p>
+      <h1 data-i18n-html="cafeH1">คาเฟ่<em>คราฟต์</em></h1>
+      <p class="lede" data-i18n="cafeLede">คาเฟ่ติดแอร์บรรยากาศเงียบสงบ มีชา ชาไทย กาแฟ และรสชาติสไตล์เมดิเตอร์เรเนียน พร้อมร้านอาหารเมนูหลากหลายและพิซซ่าโฮมเมดแสนอร่อย</p>
+      <p data-i18n="cafeText">มุมพักผ่อนเงียบ ๆ ให้คุณได้หยุดพัก ทบทวนความคิด และดื่มด่ำกับวิวอ่างเก็บน้ำเบื้องล่าง</p>
+      <div class="hours glass-in"><b>08:00–18:00</b><span data-i18n="hours">เวลาเปิดทำการ · ทุกวัน</span></div>
     </section>
-    <section class="panel glass menus-panel" aria-label="Cafe menus">
-      <div class="menus-head"><h2>The <em>menus</em></h2><p>Thai and English</p></div>
+    <section class="panel glass menus-panel" data-i18n-aria="cafeMenus" aria-label="เมนูคาเฟ่">
+      <div class="menus-head"><h2 data-i18n-html="menus"><em>เมนู</em>ของเรา</h2><p data-i18n="menusLang">ภาษาไทยและอังกฤษ</p></div>
       <div class="menu-grid">
-        <figure class="menu-card"><img data-img="menu1" alt="Sakornburi cafe menu, board 1" loading="lazy"><figcaption>Menu 01<i>Tap to read</i></figcaption></figure>
-        <figure class="menu-card"><img data-img="menu2" alt="Sakornburi cafe menu, board 2" loading="lazy"><figcaption>Menu 02<i>Tap to read</i></figcaption></figure>
-        <figure class="menu-card"><img data-img="menu3" alt="Sakornburi cafe menu, board 3" loading="lazy"><figcaption>Menu 03<i>Tap to read</i></figcaption></figure>
-        <figure class="menu-card"><img data-img="menu4" alt="Sakornburi cafe menu, board 4" loading="lazy"><figcaption>Menu 04<i>Tap to read</i></figcaption></figure>
+        <figure class="menu-card"><img data-img="menu1" data-i18n-alt="menuAlt1" alt="เมนูคาเฟ่สาครบุรี แผ่นที่ 1" loading="lazy"><figcaption><span data-i18n="menu1">เมนู 01</span><i data-i18n="tapRead">แตะเพื่ออ่าน</i></figcaption></figure>
+        <figure class="menu-card"><img data-img="menu2" data-i18n-alt="menuAlt2" alt="เมนูคาเฟ่สาครบุรี แผ่นที่ 2" loading="lazy"><figcaption><span data-i18n="menu2">เมนู 02</span><i data-i18n="tapRead">แตะเพื่ออ่าน</i></figcaption></figure>
+        <figure class="menu-card"><img data-img="menu3" data-i18n-alt="menuAlt3" alt="เมนูคาเฟ่สาครบุรี แผ่นที่ 3" loading="lazy"><figcaption><span data-i18n="menu3">เมนู 03</span><i data-i18n="tapRead">แตะเพื่ออ่าน</i></figcaption></figure>
+        <figure class="menu-card"><img data-img="menu4" data-i18n-alt="menuAlt4" alt="เมนูคาเฟ่สาครบุรี แผ่นที่ 4" loading="lazy"><figcaption><span data-i18n="menu4">เมนู 04</span><i data-i18n="tapRead">แตะเพื่ออ่าน</i></figcaption></figure>
       </div>
     </section>
   </div>
 </main>
-<footer><span>© 2026 Sakornburi</span><span>Dokkrai Reservoir · Rayong, Thailand</span></footer>
+<footer><span data-i18n="footerCopy">© 2026 สาครบุรี</span><span data-i18n="footerPlace">อ่างเก็บน้ำดอกกราย · ระยอง ประเทศไทย</span></footer>
 <script src="assets.js"></script>
+<script src="translations.js"></script>
 <script src="site.js"></script>
 </body>
 </html>
