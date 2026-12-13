@@ -19,120 +19,36 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<header class="nav">
-  <a class="brand" href="index.html"><span class="monogram" aria-hidden="true">S</span><span><b>Sakornburi</b><small>Rayong · Thailand</small></span></a>
+<body class="page-home">
+<div class="bg-fixed" aria-hidden="true"><img data-img="sunsetLg" alt="" fetchpriority="high"><span class="bg-scrim"></span></div>
+<header class="nav glass">
+  <a class="brand" href="index.html"><span class="monogram" aria-hidden="true">S</span><span class="brand-tx"><b>Sakornburi</b><small>Rayong · Thailand</small></span></a>
   <nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="accommodation.html">Accommodation</a><a href="cafe.html">Cafe</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav>
-  <a class="btn line-btn" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book Now</a>
-  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <a class="btn btn-ivory nav-book" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book Now</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </header>
-<div class="menu"><a class="big" href="index.html">Home<i>01</i></a><a class="big" href="accommodation.html">Accommodation<i>02</i></a><a class="big" href="cafe.html">Cafe<i>03</i></a><a class="big" href="gallery.html">Gallery<i>04</i></a><a class="big" href="contact.html">Contact<i>05</i></a><a class="btn" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book on LINE</a></div>
-<main>
-
-<section class="hero home-hero">
-  <img class="bg sunset" data-img="sunsetLg" alt="Dokkrai Reservoir from Sakornburi, Rayong" fetchpriority="high">
-  <div class="hero-inner">
-    <p class="eyebrow">Dokkrai Reservoir · Rayong</p>
+<div class="menu" aria-hidden="true"><nav aria-label="Menu"><a href="index.html">Home<i>01</i></a><a href="accommodation.html">Accommodation<i>02</i></a><a href="cafe.html">Cafe<i>03</i></a><a href="gallery.html">Gallery<i>04</i></a><a href="contact.html">Contact<i>05</i></a></nav><a class="btn btn-ivory" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book on LINE</a></div>
+<main class="screen home">
+  <section class="hero-copy">
+    <p class="eyebrow glass-chip">Dokkrai Reservoir · Rayong</p>
     <h1>Sakornburi</h1>
     <p class="sub">A lakeside retreat in Rayong</p>
-    <span class="hero-rule" aria-hidden="true"></span>
-    <p class="hero-copy">European-style pool villas, a modern water park, restaurants with diverse menus, a coffee shop, and delicious homemade pizza.</p>
-    <div class="hero-row">
-      <div class="hero-ctas">
-        <a class="btn ghost" href="accommodation.html">Stay with us</a>
-        <a class="btn line-btn" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book on LINE</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="facts" aria-label="Sakornburi in numbers"><div class="wrap">
-  <div class="fact reveal"><b>19</b><span>Acres of tropical gardens</span></div>
-  <div class="fact reveal d1"><b>3</b><span>Infinity edge pools</span></div>
-  <div class="fact reveal d2"><b>400<small> m</small></b><span>Artificial beach</span></div>
-  <div class="fact reveal d2"><b>25<small> min</small></b><span>From Rayong city</span></div>
-</div></section>
-
-<section class="intro"><div class="wrap intro-grid">
-  <div class="reveal"><p class="eyebrow">The estate</p><h2>The Sakornburi <span class="serif-i">experience</span></h2></div>
-  <p class="lede reveal d1">European-inspired architecture in the heart of Dokkrai Reservoir, surrounded by lush gardens and crystal-clear waters. A tranquil sanctuary, built for slow days by the lake.</p>
-</div></section>
-
-<section class="experience"><div class="wrap exp-grid">
-  <article class="exp exp-a reveal">
-    <figure><img data-img="hero" alt="Infinity edge pools at Sakornburi" loading="lazy"></figure>
-    <h3><span class="n">01&nbsp;&nbsp;</span>Infinity Edge Pools</h3>
-    <p>Three serene pools designed to mirror the sky, offering a refreshing escape in the heart of Rayong.</p>
-  </article>
-  <article class="exp exp-b reveal d1">
-    <figure><img data-img="cafeCard" alt="The artisanal cafe at Sakornburi" loading="lazy"></figure>
-    <h3><span class="n">02&nbsp;&nbsp;</span>Artisanal Cafe</h3>
-    <p>A tranquil air-conditioned cafe where you can enjoy Thai tea, coffee, pizzas and much more.</p>
-  </article>
-  <article class="exp exp-c reveal">
-    <figure><img data-img="gardens" alt="Landscaped gardens at Sakornburi" loading="lazy"></figure>
-    <div class="cap"><h3><span class="n">03&nbsp;&nbsp;</span>Landscaped Gardens</h3>
-    <p>Wander through manicured grounds featuring stone features and tropical greenery for a peaceful retreat.</p></div>
-  </article>
-</div></section>
-
-<section class="water">
-  <div class="band-inner reveal">
-    <span class="monogram water-mark" aria-hidden="true">S</span>
-    <p class="eyebrow">The water</p>
-    <h2>400 metres of <span class="serif-i">artificial beach</span></h2>
-    <p>A modern water park and three serene pools, designed to mirror the sky, on the shore of Dokkrai Reservoir.</p>
-  </div>
-</section>
-
-<section class="split">
-  <figure class="ph"><img data-img="cafeInteriorLg" alt="Inside the artisanal cafe at Sakornburi" loading="lazy"></figure>
-  <div class="tx reveal">
-    <p class="eyebrow">Coffee Talk</p>
-    <h2>The Artisanal <span class="serif-i">Cafe</span></h2>
-    <p class="lede">Indulge in a sanctuary of tea, coffee, pizzas and Mediterranean-inspired flavours. Our cafe is designed to be a quiet retreat where you can pause, reflect, and savour the views of the reservoir below.</p>
-    <div class="hours">
-      <div><b>08:00–18:00</b><span>Every day</span></div>
-      <div><b>Dokkrai</b><span>Reservoir views</span></div>
-    </div>
-    <a class="btn solid" href="cafe.html">See the menu</a>
-  </div>
-</section>
-
-<section class="stay"><div class="wrap">
-  <div class="sec-head reveal">
-    <div><p class="eyebrow">Accommodation</p><h2>Stay and play at <span class="serif-i">Sakornburi</span></h2></div>
-    <p class="lede">From the palatial 5 bedroom house to our clean, organised shared dormitories, we have accommodation that will suit your budget.</p>
-  </div>
-  <div class="stay-grid">
-    <a class="stay-card lead reveal" href="accommodation.html#stay-01"><img data-img="mansionLg" alt="Private pool mansion" loading="lazy"><span class="cap"><h3>Private Pool Mansion</h3><span class="go">View →</span></span></a>
-    <a class="stay-card suite-card reveal d1" href="accommodation.html#stay-04"><img data-img="suite" alt="Private suite in the house" loading="lazy"><span class="cap"><h3>Private Suite in House</h3><span class="go">View →</span></span></a>
-    <a class="stay-card dorm-card reveal" href="accommodation.html#stay-06"><img data-img="dormA" alt="Shared dormitory one" loading="lazy"><span class="cap"><h3>Shared Dormitory #1</h3><span class="go">View →</span></span></a>
-    <a class="stay-card dorm-card reveal d1" href="accommodation.html#stay-07"><img data-img="dormB" alt="Shared dormitory two" loading="lazy"><span class="cap"><h3>Shared Dormitory #2</h3><span class="go">View →</span></span></a>
-  </div>
-</div></section>
-<section class="band">
-  <img class="bg" data-img="overviewLg" alt="Sakornburi resort overview, Dokkrai Reservoir" loading="lazy">
-  <div class="band-inner reveal">
-    <p class="eyebrow">Book your stay</p>
-    <h2>Seen enough? <span class="serif-i">Stay with us.</span></h2>
-    <p>Contact us on LINE now for pricing and availability.</p>
-    <a class="btn line-btn" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Chat on LINE</a>
-  </div>
-</section>
+    <p class="lede">European-style pool villas on the shore of Dokkrai Reservoir.</p>
+    <ul class="chips" aria-label="Sakornburi in numbers">
+      <li class="glass"><b>19</b> acres of gardens</li>
+      <li class="glass"><b>3</b> infinity edge pools</li>
+      <li class="glass"><b>400 m</b> artificial beach</li>
+      <li class="glass"><b>25 min</b> from Rayong city</li>
+    </ul>
+  </section>
+  <nav class="tiles" aria-label="Explore Sakornburi">
+      <a class="tile glass" href="accommodation.html"><img data-img="mansion" alt="The private pool mansion"><span class="tile-tx"><b>Stay</b><i aria-hidden="true">→</i></span></a>
+      <a class="tile glass" href="cafe.html"><img data-img="cafeCard" alt="The artisanal cafe"><span class="tile-tx"><b>Cafe</b><i aria-hidden="true">→</i></span></a>
+      <a class="tile glass" href="gallery.html"><img data-img="gardens" alt="Landscaped gardens"><span class="tile-tx"><b>Gallery</b><i aria-hidden="true">→</i></span></a>
+      <a class="tile glass" href="contact.html"><img data-img="overview" alt="Sakornburi and Dokkrai Reservoir"><span class="tile-tx"><b>Contact</b><i aria-hidden="true">→</i></span></a>
+  </nav>
 </main>
-<footer>
-  <div class="foot-top">
-    <p class="big">Elegance and <em>escape</em> in Rayong</p>
-    <div class="foot-cols">
-      <div><h4>Visit</h4><a href="accommodation.html">Accommodation</a><a href="cafe.html">The Cafe</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></div>
-      <div><h4>Find us</h4><p>Dokkrai Reservoir<br>Rayong, Thailand</p><a href="https://maps.app.goo.gl/upvmFQm5QV7RKsqL7" target="_blank" rel="noopener">Open in Google Maps</a></div>
-      <div><h4>Book</h4><p>Pricing and availability on LINE.</p><a href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Start a LINE chat</a></div>
-    </div>
-  </div>
-  <div class="foot-base"><span>© 2026 Sakornburi</span><span>Rayong, Thailand</span></div>
-</footer>
-<a class="line-fab" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book on LINE</a>
+<footer><span>© 2026 Sakornburi</span><span>Dokkrai Reservoir · Rayong, Thailand</span></footer>
 <script src="assets.js"></script>
 <script src="site.js"></script>
 </body>

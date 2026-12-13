@@ -19,47 +19,32 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<header class="nav">
-  <a class="brand" href="index.html"><span class="monogram" aria-hidden="true">S</span><span><b>Sakornburi</b><small>Rayong · Thailand</small></span></a>
+<body class="">
+<div class="bg-fixed" aria-hidden="true"><img data-img="sunsetLg" alt="" fetchpriority="high"><span class="bg-scrim"></span></div>
+<header class="nav glass">
+  <a class="brand" href="index.html"><span class="monogram" aria-hidden="true">S</span><span class="brand-tx"><b>Sakornburi</b><small>Rayong · Thailand</small></span></a>
   <nav aria-label="Main"><a href="index.html">Home</a><a href="accommodation.html">Accommodation</a><a href="cafe.html">Cafe</a><a href="gallery.html">Gallery</a><a href="contact.html" aria-current="page">Contact</a></nav>
-  <a class="btn line-btn" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book Now</a>
-  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <a class="btn btn-ivory nav-book" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book Now</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </header>
-<div class="menu"><a class="big" href="index.html">Home<i>01</i></a><a class="big" href="accommodation.html">Accommodation<i>02</i></a><a class="big" href="cafe.html">Cafe<i>03</i></a><a class="big" href="gallery.html">Gallery<i>04</i></a><a class="big" href="contact.html">Contact<i>05</i></a><a class="btn" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book on LINE</a></div>
-<main>
-<section class="hero page-hero">
-  <img class="bg" data-img="overviewLg" alt="" fetchpriority="high">
-  <div class="hero-inner"><p class="eyebrow">Contact</p><h1>Connect <span class="serif-i">instantly</span></h1></div>
-</section>
-
-<section class="contact-grid">
-  <div class="tx reveal">
-    <p class="eyebrow">LINE</p>
-    <h2>One message <span class="serif-i">away</span></h2>
-    <p class="lede">Experience a seamless escape with our dedicated LINE support. Reach out for booking enquiries or personalised resort advice.</p>
-    <a class="btn line-btn" style="align-self:flex-start;margin-top:38px" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Start Chat</a>
-    <div class="addr">
-      <p><b>สาครบุรี ริมดอกกราย</b></p>
-      <p>654 สาครบุรี, Tambon Phananikhom,<br>Amphoe Nikhom Phatthana,<br>Chang Wat Rayong 21180, Thailand</p>
-      <p style="margin-top:18px"><a class="textlink" href="https://maps.app.goo.gl/upvmFQm5QV7RKsqL7" target="_blank" rel="noopener">Get directions</a></p>
-    </div>
+<div class="menu" aria-hidden="true"><nav aria-label="Menu"><a href="index.html">Home<i>01</i></a><a href="accommodation.html">Accommodation<i>02</i></a><a href="cafe.html">Cafe<i>03</i></a><a href="gallery.html">Gallery<i>04</i></a><a href="contact.html">Contact<i>05</i></a></nav><a class="btn btn-ivory" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book on LINE</a></div>
+<main class="screen page">
+  <div class="contact-grid">
+    <section class="panel glass">
+      <p class="eyebrow">Contact</p>
+      <h1>Connect <em>instantly</em></h1>
+      <p class="lede">Experience a seamless escape with our dedicated LINE support. Reach out for booking enquiries or personalised resort advice.</p>
+      <a class="btn btn-ivory" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Start Chat on LINE</a>
+      <address>
+        <b>สาครบุรี ริมดอกกราย</b>
+        <span>654 สาครบุรี, Tambon Phananikhom,<br>Amphoe Nikhom Phatthana,<br>Chang Wat Rayong 21180, Thailand</span>
+        <a class="textlink" href="https://maps.app.goo.gl/upvmFQm5QV7RKsqL7" target="_blank" rel="noopener">Get directions →</a>
+      </address>
+    </section>
+    <div class="map-frame glass"><iframe title="Sakornburi on Google Maps" src="https://www.google.com/maps?q=654+%E0%B8%AA%E0%B8%B2%E0%B8%84%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5,+Tambon+Phananikhom,+Amphoe+Nikhom+Phatthana,+Rayong+21180,+Thailand&z=14&hl=en&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </div>
-</section>
-<section aria-label="Map"><iframe class="map" title="Sakornburi on Google Maps" src="https://www.google.com/maps?q=654+%E0%B8%AA%E0%B8%B2%E0%B8%84%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5,+Tambon+Phananikhom,+Amphoe+Nikhom+Phatthana,+Rayong+21180,+Thailand&z=14&hl=en&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section>
 </main>
-<footer>
-  <div class="foot-top">
-    <p class="big">Elegance and <em>escape</em> in Rayong</p>
-    <div class="foot-cols">
-      <div><h4>Visit</h4><a href="accommodation.html">Accommodation</a><a href="cafe.html">The Cafe</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></div>
-      <div><h4>Find us</h4><p>Dokkrai Reservoir<br>Rayong, Thailand</p><a href="https://maps.app.goo.gl/upvmFQm5QV7RKsqL7" target="_blank" rel="noopener">Open in Google Maps</a></div>
-      <div><h4>Book</h4><p>Pricing and availability on LINE.</p><a href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Start a LINE chat</a></div>
-    </div>
-  </div>
-  <div class="foot-base"><span>© 2026 Sakornburi</span><span>Rayong, Thailand</span></div>
-</footer>
-<a class="line-fab" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book on LINE</a>
+<footer><span>© 2026 Sakornburi</span><span>Dokkrai Reservoir · Rayong, Thailand</span></footer>
 <script src="assets.js"></script>
 <script src="site.js"></script>
 </body>

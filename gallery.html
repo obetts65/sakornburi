@@ -19,43 +19,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<header class="nav">
-  <a class="brand" href="index.html"><span class="monogram" aria-hidden="true">S</span><span><b>Sakornburi</b><small>Rayong · Thailand</small></span></a>
+<body class="">
+<div class="bg-fixed" aria-hidden="true"><img data-img="overviewLg" alt="" fetchpriority="high"><span class="bg-scrim"></span></div>
+<header class="nav glass">
+  <a class="brand" href="index.html"><span class="monogram" aria-hidden="true">S</span><span class="brand-tx"><b>Sakornburi</b><small>Rayong · Thailand</small></span></a>
   <nav aria-label="Main"><a href="index.html">Home</a><a href="accommodation.html">Accommodation</a><a href="cafe.html">Cafe</a><a href="gallery.html" aria-current="page">Gallery</a><a href="contact.html">Contact</a></nav>
-  <a class="btn line-btn" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book Now</a>
-  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <a class="btn btn-ivory nav-book" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book Now</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </header>
-<div class="menu"><a class="big" href="index.html">Home<i>01</i></a><a class="big" href="accommodation.html">Accommodation<i>02</i></a><a class="big" href="cafe.html">Cafe<i>03</i></a><a class="big" href="gallery.html">Gallery<i>04</i></a><a class="big" href="contact.html">Contact<i>05</i></a><a class="btn" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book on LINE</a></div>
-<main>
-<section class="hero page-hero">
-  <img class="bg" data-img="overviewLg" alt="" fetchpriority="high">
-  <div class="hero-inner"><p class="eyebrow">Gallery</p><h1>The estate, <span class="serif-i">in pictures</span></h1></div>
-</section>
-
-<section class="gallery"><div class="masonry" id="masonry"></div></section>
-<section class="band">
-  <img class="bg" data-img="sunsetLg" alt="Dokkrai Reservoir from Sakornburi" loading="lazy">
-  <div class="band-inner reveal">
-    <p class="eyebrow">Book your stay</p>
-    <h2>Seen enough? <span class="serif-i">Stay with us.</span></h2>
-    <p>Contact us on LINE now for pricing and availability.</p>
-    <a class="btn line-btn" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Chat on LINE</a>
+<div class="menu" aria-hidden="true"><nav aria-label="Menu"><a href="index.html">Home<i>01</i></a><a href="accommodation.html">Accommodation<i>02</i></a><a href="cafe.html">Cafe<i>03</i></a><a href="gallery.html">Gallery<i>04</i></a><a href="contact.html">Contact<i>05</i></a></nav><a class="btn btn-ivory" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book on LINE</a></div>
+<main class="page gallery-page">
+  <div class="page-head">
+    <h1>The estate, <em>in pictures</em></h1>
   </div>
-</section>
-</main>
-<footer>
-  <div class="foot-top">
-    <p class="big">Elegance and <em>escape</em> in Rayong</p>
-    <div class="foot-cols">
-      <div><h4>Visit</h4><a href="accommodation.html">Accommodation</a><a href="cafe.html">The Cafe</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></div>
-      <div><h4>Find us</h4><p>Dokkrai Reservoir<br>Rayong, Thailand</p><a href="https://maps.app.goo.gl/upvmFQm5QV7RKsqL7" target="_blank" rel="noopener">Open in Google Maps</a></div>
-      <div><h4>Book</h4><p>Pricing and availability on LINE.</p><a href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Start a LINE chat</a></div>
+  <section class="panel glass estate" aria-label="The estate">
+    <p class="estate-intro">European-inspired architecture in the heart of Dokkrai Reservoir, surrounded by lush gardens and crystal-clear waters. A tranquil sanctuary, built for slow days by the lake.</p>
+    <div class="estate-cols">
+      <div><h2>Infinity Edge Pools</h2><p>Serene pools designed to mirror the sky, offering a refreshing escape in the heart of Rayong.</p></div>
+      <div><h2>Landscaped Gardens</h2><p>Manicured grounds featuring stone features and tropical greenery for a peaceful retreat.</p></div>
+      <div><h2>The Water</h2><p>A modern water park on the shore of Dokkrai Reservoir.</p></div>
     </div>
-  </div>
-  <div class="foot-base"><span>© 2026 Sakornburi</span><span>Rayong, Thailand</span></div>
-</footer>
-<a class="line-fab" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book on LINE</a>
+  </section>
+  <div class="masonry" id="masonry"></div>
+</main>
+<footer><span>© 2026 Sakornburi</span><span>Dokkrai Reservoir · Rayong, Thailand</span></footer>
 <script src="assets.js"></script>
 <script src="site.js"></script>
 </body>
