@@ -48,7 +48,7 @@ th: {
     waterH: "ผืนน้ำ", waterP: "สวนน้ำสมัยใหม่ริมอ่างเก็บน้ำดอกกราย",
     contactEyebrow: "ติดต่อเรา", contactH1: "ติดต่อ<em>ได้ทันที</em>",
     contactLede: "สัมผัสการพักผ่อนที่ราบรื่น พร้อมการดูแลผ่าน LINE โดยเฉพาะ สอบถามการจองหรือขอคำแนะนำเกี่ยวกับรีสอร์ทที่เหมาะกับคุณได้เลย",
-    startChat: "เริ่มแชทใน LINE",
+    startChat: "เริ่มแชทใน LINE", facebook: "Facebook", facebookPage: "เพจ Facebook ของเรา",
     address: "654 สาครบุรี ตำบลพนานิคม<br>อำเภอนิคมพัฒนา<br>จังหวัดระยอง 21180 ประเทศไทย",
     directions: "ดูเส้นทาง →", mapTitle: "สาครบุรีใน Google Maps",
     viewer: "ภาพขยาย", close: "ปิด", previous: "ภาพก่อนหน้า", next: "ภาพถัดไป"
@@ -143,7 +143,7 @@ en: {
     waterH: "The Water", waterP: "A modern water park on the shore of Dokkrai Reservoir.",
     contactEyebrow: "Contact", contactH1: "Connect <em>instantly</em>",
     contactLede: "Experience a seamless escape with our dedicated LINE support. Reach out for booking enquiries or personalised resort advice.",
-    startChat: "Start Chat on LINE",
+    startChat: "Start Chat on LINE", facebook: "Facebook", facebookPage: "Our Facebook page",
     address: "654 สาครบุรี, Tambon Phananikhom,<br>Amphoe Nikhom Phatthana,<br>Chang Wat Rayong 21180, Thailand",
     directions: "Get directions →", mapTitle: "Sakornburi on Google Maps",
     viewer: "Photograph viewer", close: "Close", previous: "Previous", next: "Next"
@@ -238,7 +238,7 @@ zh: {
     waterH: "水上乐园", waterP: "Dokkrai 水库之畔的现代水上乐园。",
     contactEyebrow: "联系我们", contactH1: "即刻<em>联系</em>",
     contactLede: "通过我们专属的 LINE 服务，开启顺畅的度假之旅。欢迎咨询预订，或获取为您量身定制的度假建议。",
-    startChat: "在 LINE 开始聊天",
+    startChat: "在 LINE 开始聊天", facebook: "Facebook", facebookPage: "我们的 Facebook 主页",
     address: "654 สาครบุรี, Tambon Phananikhom,<br>Amphoe Nikhom Phatthana,<br>罗勇府 21180, 泰国",
     directions: "查看路线 →", mapTitle: "Google 地图上的 Sakornburi",
     viewer: "图片查看器", close: "关闭", previous: "上一张", next: "下一张"

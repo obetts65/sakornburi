@@ -242,7 +242,7 @@ address span{line-height:1.7;color:var(--ivory-2);font-size:14.5px}
   .panel{border-radius:24px}
   .menu-card img{height:170px}
   footer{font-size:8.5px;justify-content:center}
-  footer span:last-child{display:none}
+  footer>span:last-of-type{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -372,3 +372,12 @@ h1 em,h2 em{text-shadow:0 2px 18px rgba(4,12,8,.9),0 1px 4px rgba(4,12,8,.8)}
   color:#f7dfae;text-shadow:0 1px 10px rgba(4,12,8,.9),0 1px 3px rgba(4,12,8,.85)}
 .eyebrow.glass-chip{color:#fff}
 .stay-tab[aria-selected="true"] small{color:#ffe6b8}
+
+/* Sakornburi on Facebook: glass button on Contact, quiet footer link */
+.contact-ctas{display:flex;flex-wrap:wrap;gap:10px}
+.contact-grid address{margin-top:24px}
+.fb-icon{width:16px;height:16px;fill:currentColor;flex:none}
+footer{align-items:center}
+.footer-fb{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:.25s}
+.footer-fb .fb-icon{width:13px;height:13px}
+.footer-fb:hover{color:#fff}
