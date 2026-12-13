@@ -47,9 +47,7 @@ p{line-height:1.65;color:var(--ivory-2)}
 .nav{position:fixed;top:14px;left:16px;right:16px;z-index:60;border-radius:20px;
   display:flex;align-items:center;gap:26px;padding:10px 14px 10px 18px}
 .brand{display:flex;align-items:center;gap:13px;margin-right:auto}
-.monogram{width:42px;height:42px;flex:none;border:1px solid rgba(255,255,255,.65);border-radius:50%;
-  display:grid;place-items:center;font-family:var(--serif);font-size:21px;position:relative}
-.monogram::after{content:"";position:absolute;inset:3px;border:1px solid rgba(227,197,141,.55);border-radius:50%}
+.brand-logo{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.7);box-shadow:0 6px 18px rgba(4,12,8,.35),inset 0 1px 0 rgba(255,255,255,.5)}
 .brand-tx{display:flex;flex-direction:column;line-height:1.15}
 .brand-tx b{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.22em;text-transform:uppercase}
 .brand-tx small{font-size:8.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--ivory-3)}
@@ -91,8 +89,11 @@ footer{display:flex;justify-content:space-between;gap:14px;max-width:1280px;widt
 /* home: one screen */
 .home{justify-content:flex-end;gap:clamp(20px,3.5vh,38px)}
 .hero-copy{text-align:center;margin:auto 0 0}
+.crest{display:grid;place-items:center;width:clamp(82px,12.5svh,112px);aspect-ratio:1;margin:0 auto 13px;
+  padding:6px;border-radius:50%}
+.crest img{width:100%;height:100%;border-radius:50%;box-shadow:0 10px 28px rgba(4,12,8,.38)}
 .hero-copy h1{font-size:clamp(58px,10.5vw,138px);letter-spacing:.06em;text-transform:uppercase;
-  margin-top:18px;text-shadow:0 3px 44px rgba(4,12,8,.6)}
+  margin-top:12px;text-shadow:0 3px 44px rgba(4,12,8,.6)}
 .hero-copy .sub{font-family:var(--serif);font-style:italic;font-size:clamp(21px,2.6vw,30px);color:#fff;
   text-shadow:0 1px 18px rgba(4,12,8,.85)}
 .hero-copy .lede{margin:12px auto 0;max-width:560px;font-size:15.5px;color:#fff;text-shadow:0 1px 14px rgba(4,12,8,.9)}
@@ -227,14 +228,15 @@ address span{line-height:1.7;color:var(--ivory-2);font-size:14.5px}
 @media (max-width:640px){
   .brand-tx small{display:none}
   .brand-tx b{font-size:16px}
-  .home{gap:18px}
-  .hero-copy h1{font-size:clamp(42px,12vw,64px);margin-top:14px}
-  .hero-copy .lede{font-size:14px;padding:0 8px}
-  .chips{gap:7px;margin-top:16px}
+  .home{gap:12px;padding-top:86px}
+  .crest{width:clamp(58px,8.8svh,74px);padding:5px;margin-bottom:9px}
+  .hero-copy h1{font-size:clamp(42px,12vw,64px);margin-top:9px}
+  .hero-copy .lede{font-size:14px;padding:0 8px;margin-top:8px}
+  .chips{gap:7px;margin-top:12px}
   .chips li{padding:7px 13px;font-size:11px}
   .chips b{font-size:16px}
   .tiles{grid-template-columns:1fr 1fr;gap:10px}
-  .tile{height:118px}
+  .tile{height:clamp(92px,13.5svh,116px)}
   .tile-tx{padding:9px 13px;left:7px;right:7px;bottom:7px}
   .tile-tx b{font-size:20px}
   .panel{border-radius:24px}
