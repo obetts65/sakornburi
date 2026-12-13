@@ -106,6 +106,10 @@
       const ph = $(".stay-photo", detail), img = $("img", ph);
       ph.addEventListener("click", () => open([{ src: img.src, alt: img.alt }], 0));
     };
+    addEventListener("hashchange", () => {
+      const i = STAYS.findIndex(s => location.hash === "#stay-" + s.id);
+      if (i >= 0 && i !== current) select(i);
+    });
     tabs.addEventListener("keydown", e => {
       const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
       if (d) { e.preventDefault(); select((current + d + STAYS.length) % STAYS.length, true); }

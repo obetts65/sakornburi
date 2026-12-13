@@ -6,7 +6,7 @@
    every glass rule carries -webkit-backdrop-filter for iPhone. */
 :root{
   --ivory:#f7f2e7; --ivory-2:rgba(247,242,231,.86); --ivory-3:rgba(247,242,231,.68);
-  --brass:#e3c58d; --pine:#13231b;
+  --brass:#f0d39e; --pine:#13231b;
   --glass-bg:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.07) 42%,rgba(13,26,20,.34));
   --glass-tint:rgba(14,28,21,.44);
   --glass-line:rgba(255,255,255,.34);
@@ -357,3 +357,18 @@ html[data-lang="zh"] .tile{height:clamp(132px,19.5vh,182px)}
   html[data-lang="th"] .crest{width:clamp(56px,8.2svh,70px)}
   html[data-lang="th"] .tile,html[data-lang="zh"] .tile{height:clamp(88px,12.5svh,110px)}
 }
+
+/* Trirong is the Thai display face (via --serif above); at 500-600
+   it reads chunky, so Thai display sits at 400 with 500 only for
+   small names. Gold labels get a paler brass and a real shadow so
+   they hold over bright photos and light frost. */
+html[data-lang="th"] :is(h1,h2,h3,.menu nav a,.hero-copy .sub,.estate-intro,.hours b){font-weight:400}
+html[data-lang="th"] .hero-copy h1{font-weight:400}
+html[data-lang="th"] :is(h1 em,h2 em){font-weight:500}
+html[data-lang="th"] :is(.brand-tx b,.tile-tx b,.stay-tab b,.chips b,address b,.estate-cols h2){font-weight:500}
+h1 em,h2 em{text-shadow:0 2px 18px rgba(4,12,8,.9),0 1px 4px rgba(4,12,8,.8)}
+:is(.eyebrow,.stay-tab small,.facts-line,.hours span,.stay-tx .num,.menu nav a i,
+  .menu-card figcaption i,.textlink,.lb-bar .count,.estate-cols h2){
+  color:#f7dfae;text-shadow:0 1px 10px rgba(4,12,8,.9),0 1px 3px rgba(4,12,8,.85)}
+.eyebrow.glass-chip{color:#fff}
+.stay-tab[aria-selected="true"] small{color:#ffe6b8}
