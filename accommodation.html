@@ -38,8 +38,12 @@
     <p data-i18n="stayIntro">ตั้งแต่บ้านหลังใหญ่ 5 ห้องนอนสไตล์วัง ไปจนถึงห้องพักรวมที่สะอาดและเป็นระเบียบ เรามีที่พักให้เหมาะกับงบประมาณของคุณ สอบถามราคาและห้องว่างได้ทาง LINE</p>
   </div>
   <div class="stay-app glass">
-    <div class="stay-tabs" role="tablist" data-i18n-aria="chooseStay" aria-label="เลือกที่พักของคุณ" id="stay-tabs"></div>
-    <div id="stay-detail"></div>
+    <div class="stay-track" id="stay-track" tabindex="0" role="region" data-i18n-aria="chooseStay" aria-label="เลือกที่พักของคุณ"></div>
+    <div class="stay-nav">
+      <button type="button" class="stay-arrow" id="stay-prev" aria-label="ที่พักก่อนหน้า">←</button>
+      <div class="stay-dots" id="stay-dots"></div>
+      <button type="button" class="stay-arrow" id="stay-next" aria-label="ที่พักถัดไป">→</button>
+    </div>
   </div>
 </main>
 <footer><span data-i18n="footerCopy">© 2026 สาครบุรี</span><span data-i18n="footerPlace">อ่างเก็บน้ำดอกกราย · ระยอง ประเทศไทย</span><a class="footer-fb" href="https://www.facebook.com/share/1cuE5rMjLL/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg class="fb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.2 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.6V4.6c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.4H7.6V14h2.6v8h3z"/></svg><span data-i18n="facebook">Facebook</span></a></footer>

@@ -1,4 +1,4 @@
-/* Sakornburi — glass screens: language, menu, stay selector, lightbox.
+/* Sakornburi — glass screens: language, menu, stay carousel, lightbox.
    Thai by default; the visitor's choice is remembered. Strings live
    in translations.js, image sources and links in assets.js. */
 (function () {
@@ -66,32 +66,34 @@
       open(els.map(e => { const j = $("img", e); return { src: j.src, alt: j.alt }; }), i)));
   };
 
-  /* ---------- accommodation selector: all 7 stays, one screen ---------- */
-  const tabs = $("#stay-tabs"), detail = $("#stay-detail");
-  if (tabs && detail) {
+  /* ---------- accommodation: all 7 stays, swipe left to right ----------
+     Native horizontal scroll-snap, so a swipe on the listing itself
+     moves one stay at a time and never fights vertical page scroll.
+     The next stay peeks in at the edge; dots and arrows say the rest. */
+  const track = $("#stay-track"), dots = $("#stay-dots");
+  if (track && dots) {
+    /* cards carry no id, or the browser anchor-scrolls the page to
+       them on load; #stay-02 and friends are handled here */
     let current = Math.max(0, STAYS.findIndex(s => location.hash === "#stay-" + s.id));
-    const renderStays = () => {
-      tabs.innerHTML = STAYS.map((s, i) => `
-        <button class="stay-tab" role="tab" id="tab-${s.id}" aria-controls="stay-detail"
-          aria-selected="${i === current}" tabindex="${i === current ? 0 : -1}" data-i="${i}">
-          <img src="${IMAGES[s.img]}" alt="" loading="lazy">
-          <span><b>${t.stays[s.id].tab[0]}</b><small>${t.stays[s.id].tab[1]}</small></span>
-        </button>`).join("");
-      $$(".stay-tab", tabs).forEach((b, i) => b.addEventListener("click", () => select(i)));
-      select(current);
+    const prev = $("#stay-prev"), next = $("#stay-next");
+    const step = () => { const c = track.firstElementChild; return c ? c.offsetWidth + 14 : track.clientWidth; };
+    const paint = () => {
+      $$(".stay-dot", dots).forEach((d, j) => {
+        d.classList.toggle("on", j === current);
+        if (j === current) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
+      });
+      prev.disabled = current === 0; next.disabled = current === STAYS.length - 1;
     };
-    const select = (i, focus) => {
-      current = i;
-      const s = STAYS[i], c = t.stays[s.id], btns = $$(".stay-tab", tabs);
-      btns.forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
-      if (focus) btns[i].focus();
-      btns[i].scrollIntoView({ block: "nearest", inline: "nearest" });
-      history.replaceState(null, "", "#stay-" + s.id);
-      detail.setAttribute("role", "tabpanel");
-      detail.setAttribute("aria-labelledby", "tab-" + s.id);
-      detail.innerHTML = `
-        <article class="stay-detail" id="stay-${s.id}">
-          <figure class="stay-photo"><img src="${s.id === "01" ? IMAGES.mansionLg : IMAGES[s.img]}" alt="${c.alt}"></figure>
+    const goTo = (i, smooth) => {
+      current = Math.max(0, Math.min(STAYS.length - 1, i));
+      track.scrollTo({ left: current * step(), behavior: smooth ? "smooth" : "instant" });
+      history.replaceState(null, "", "#stay-" + STAYS[current].id);
+      paint();
+    };
+    const renderStays = () => {
+      track.innerHTML = STAYS.map(s => { const c = t.stays[s.id]; return `
+        <article class="stay-detail" data-stay="${s.id}">
+          <figure class="stay-photo"><img draggable="false" src="${s.id === "01" ? IMAGES.mansionLg : IMAGES[s.img]}" alt="${c.alt}"></figure>
           <div class="stay-tx">
             <span class="num">— ${s.id} / 07</span>
             <h2>${c.name}</h2>
@@ -102,17 +104,34 @@
               ${s.airbnb ? `<a class="btn btn-glass" href="${s.airbnb}" target="_blank" rel="noopener">${t.ui.viewAirbnb}</a>` : ""}
             </div>
           </div>
-        </article>`;
-      const ph = $(".stay-photo", detail), img = $("img", ph);
-      ph.addEventListener("click", () => open([{ src: img.src, alt: img.alt }], 0));
+        </article>`; }).join("");
+      dots.innerHTML = STAYS.map((s, i) =>
+        `<button type="button" class="stay-dot" data-i="${i}" aria-label="${s.id} · ${t.stays[s.id].tab.join(" ")}"><span></span></button>`).join("");
+      $$(".stay-dot", dots).forEach(d => d.addEventListener("click", () => goTo(+d.dataset.i, true)));
+      $$(".stay-photo", track).forEach(ph => { const img = $("img", ph);
+        ph.addEventListener("click", () => open([{ src: img.src, alt: img.alt }], 0)); });
+      prev.setAttribute("aria-label", t.ui.prevStay);
+      next.setAttribute("aria-label", t.ui.nextStay);
+      goTo(current);   /* language switch keeps the stay you were on */
     };
+    let ticking = false;
+    track.addEventListener("scroll", () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const i = Math.max(0, Math.min(STAYS.length - 1, Math.round(track.scrollLeft / step())));
+        if (i !== current) { current = i; history.replaceState(null, "", "#stay-" + STAYS[i].id); paint(); }
+      });
+    }, { passive: true });
+    prev.addEventListener("click", () => goTo(current - 1, true));
+    next.addEventListener("click", () => goTo(current + 1, true));
+    track.addEventListener("keydown", e => {
+      const to = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: STAYS.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); goTo(to, true); }
+    });
     addEventListener("hashchange", () => {
       const i = STAYS.findIndex(s => location.hash === "#stay-" + s.id);
-      if (i >= 0 && i !== current) select(i);
-    });
-    tabs.addEventListener("keydown", e => {
-      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      if (d) { e.preventDefault(); select((current + d + STAYS.length) % STAYS.length, true); }
+      if (i >= 0 && i !== current) goTo(i, true);
     });
     renderers.push(renderStays);
   }
