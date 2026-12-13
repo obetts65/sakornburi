@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://static.wixstatic.com/media/71b7f4_07bad81d2027488f88fd6f7db9deef14~mv2.jpg/v1/fill/w_980,h_735,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/Sakornburi%20Resort%20Calm%20Overview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#13231b">
-<link rel="icon" href="https://static.wixstatic.com/media/71b7f4_abe66b4eebf74e8fb5d7d9b0bcff3c1f~mv2.png/v1/fill/w_298,h_298,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Sakornburi-logo.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2313231b'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23c3a06a'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23f5efe4'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://static.wixstatic.com">
@@ -21,25 +21,26 @@
 </head>
 <body>
 <header class="nav">
-  <a class="brand" href="index.html"><img data-img="logo" alt="Sakornburi logo"><span><b>Sakornburi</b><small>Rayong · Thailand</small></span></a>
+  <a class="brand" href="index.html"><span class="monogram" aria-hidden="true">S</span><span><b>Sakornburi</b><small>Rayong · Thailand</small></span></a>
   <nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="accommodation.html">Accommodation</a><a href="cafe.html">Cafe</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav>
-  <a class="btn line-btn" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener"><span class="dot"></span>Book Now</a>
+  <a class="btn line-btn" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book Now</a>
   <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
-<div class="menu"><a class="big" href="index.html">Home<i>01</i></a><a class="big" href="accommodation.html">Accommodation<i>02</i></a><a class="big" href="cafe.html">Cafe<i>03</i></a><a class="big" href="gallery.html">Gallery<i>04</i></a><a class="big" href="contact.html">Contact<i>05</i></a><a class="btn" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener"><span class="dot"></span>Book on LINE</a></div>
+<div class="menu"><a class="big" href="index.html">Home<i>01</i></a><a class="big" href="accommodation.html">Accommodation<i>02</i></a><a class="big" href="cafe.html">Cafe<i>03</i></a><a class="big" href="gallery.html">Gallery<i>04</i></a><a class="big" href="contact.html">Contact<i>05</i></a><a class="btn" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book on LINE</a></div>
 <main>
 
 <section class="hero">
-  <img class="bg" data-img="hero" alt="Sakornburi on Dokkrai Reservoir, Rayong" fetchpriority="high">
+  <img class="bg sunset" data-img="sunsetLg" alt="Dokkrai Reservoir from Sakornburi, Rayong" fetchpriority="high">
   <div class="hero-inner">
     <p class="eyebrow">Dokkrai Reservoir · Rayong</p>
     <h1>Sakornburi</h1>
     <p class="sub">A lakeside retreat in Rayong</p>
+    <span class="hero-rule" aria-hidden="true"></span>
+    <p class="hero-copy">European-style pool villas, a modern water park, restaurants with diverse menus, a coffee shop, and delicious homemade pizza.</p>
     <div class="hero-row">
-      <p>European-style pool villas, a modern water park, restaurants with diverse menus, a coffee shop, and delicious homemade pizza.</p>
       <div class="hero-ctas">
         <a class="btn ghost" href="accommodation.html">Stay with us</a>
-        <a class="btn line-btn" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener"><span class="dot"></span>Book on LINE</a>
+        <a class="btn line-btn" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book on LINE</a>
       </div>
     </div>
   </div>
@@ -59,7 +60,7 @@
 
 <section class="experience"><div class="wrap exp-grid">
   <article class="exp exp-a reveal">
-    <figure><img data-img="pools" alt="Infinity edge pools at Sakornburi" loading="lazy"></figure>
+    <figure><img data-img="hero" alt="Infinity edge pools at Sakornburi" loading="lazy"></figure>
     <h3><span class="n">01&nbsp;&nbsp;</span>Infinity Edge Pools</h3>
     <p>Three serene pools designed to mirror the sky, offering a refreshing escape in the heart of Rayong.</p>
   </article>
@@ -75,8 +76,7 @@
   </article>
 </div></section>
 
-<section class="band">
-  <img class="bg" data-img="pools" alt="" loading="lazy">
+<section class="water">
   <div class="band-inner reveal">
     <p class="eyebrow">The water</p>
     <h2>400 metres of <span class="serif-i">artificial beach</span></h2>
@@ -85,7 +85,7 @@
 </section>
 
 <section class="split">
-  <figure class="ph"><img data-img="cafe" alt="Inside the artisanal cafe at Sakornburi" loading="lazy"></figure>
+  <figure class="ph"><img data-img="cafeInteriorLg" alt="Inside the artisanal cafe at Sakornburi" loading="lazy"></figure>
   <div class="tx reveal">
     <p class="eyebrow">Coffee Talk</p>
     <h2>The Artisanal <span class="serif-i">Cafe</span></h2>
@@ -104,19 +104,19 @@
     <p class="lede">From the palatial 5 bedroom house to our clean, organised shared dormitories, we have accommodation that will suit your budget.</p>
   </div>
   <div class="stay-grid">
-    <a class="stay-card reveal" href="accommodation.html#stay-01"><img data-img="mansion" alt="Private pool mansion" loading="lazy"><span class="cap"><h3>Private Pool Mansion</h3><span class="go">View →</span></span></a>
-    <a class="stay-card reveal d1" href="accommodation.html#stay-04"><img data-img="suite" alt="Private suite in the house" loading="lazy"><span class="cap"><h3>Private Suite in House</h3><span class="go">View →</span></span></a>
-    <a class="stay-card reveal" href="accommodation.html#stay-06"><img data-img="dormA" alt="Shared dormitory one" loading="lazy"><span class="cap"><h3>Shared Dormitory #1</h3><span class="go">View →</span></span></a>
-    <a class="stay-card reveal d1" href="accommodation.html#stay-07"><img data-img="dormB" alt="Shared dormitory two" loading="lazy"><span class="cap"><h3>Shared Dormitory #2</h3><span class="go">View →</span></span></a>
+    <a class="stay-card lead reveal" href="accommodation.html#stay-01"><img data-img="mansionLg" alt="Private pool mansion" loading="lazy"><span class="cap"><h3>Private Pool Mansion</h3><span class="go">View →</span></span></a>
+    <a class="stay-card suite-card reveal d1" href="accommodation.html#stay-04"><img data-img="suite" alt="Private suite in the house" loading="lazy"><span class="cap"><h3>Private Suite in House</h3><span class="go">View →</span></span></a>
+    <a class="stay-card dorm-card reveal" href="accommodation.html#stay-06"><img data-img="dormA" alt="Shared dormitory one" loading="lazy"><span class="cap"><h3>Shared Dormitory #1</h3><span class="go">View →</span></span></a>
+    <a class="stay-card dorm-card reveal d1" href="accommodation.html#stay-07"><img data-img="dormB" alt="Shared dormitory two" loading="lazy"><span class="cap"><h3>Shared Dormitory #2</h3><span class="go">View →</span></span></a>
   </div>
 </div></section>
 <section class="band">
-  <img class="bg" data-img="overview" alt="Sakornburi resort overview, Dokkrai Reservoir" loading="lazy">
+  <img class="bg" data-img="overviewLg" alt="Sakornburi resort overview, Dokkrai Reservoir" loading="lazy">
   <div class="band-inner reveal">
     <p class="eyebrow">Book your stay</p>
     <h2>Seen enough? <span class="serif-i">Stay with us.</span></h2>
     <p>Contact us on LINE now for pricing and availability.</p>
-    <a class="btn line-btn" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener"><span class="dot"></span>Chat on LINE</a>
+    <a class="btn line-btn" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Chat on LINE</a>
   </div>
 </section>
 </main>
@@ -131,7 +131,7 @@
   </div>
   <div class="foot-base"><span>© 2026 Sakornburi</span><span>Rayong, Thailand</span></div>
 </footer>
-<a class="line-fab" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener"><span class="dot"></span>Book on LINE</a>
+<a class="line-fab" href="https://line.me/ti/p/~obetts65" target="_blank" rel="noopener">Book on LINE</a>
 <script src="assets.js"></script>
 <script src="site.js"></script>
 </body>

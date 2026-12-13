@@ -2,13 +2,14 @@
    If Wix hotlinking ever breaks, or Oliver supplies the Media Manager
    originals, swap the URLs here (and the og:image / favicon in each
    page head) and the whole site follows. All Wix URLs below are the
-   verbatim URLs from the live site, 13/12/2026. */
+   verbatim URLs from the live site, 13/12/2026, except the *Lg
+   variants and menu boards, which ask Wix for a larger render of the
+   same file (same syntax and aspect, bigger fill size). */
 
 const LINE_URL = "https://line.me/ti/p/~obetts65";
 const MAPS_URL = "https://maps.app.goo.gl/upvmFQm5QV7RKsqL7";
 
 const IMAGES = {
-  logo: "https://static.wixstatic.com/media/71b7f4_abe66b4eebf74e8fb5d7d9b0bcff3c1f~mv2.png/v1/fill/w_298,h_298,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Sakornburi-logo.png",
   hero: "https://static.wixstatic.com/media/71b7f4_52d98d42c69e448f89c1eb6d6f7b4530~mv2.png/v1/crop/x_0,y_49,w_1438,h_756/fill/w_980,h_515,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/1cf190c4-6b47-4b52-89e8-281a15ad2783.png",
   pools: "https://static.wixstatic.com/media/71b7f4_48bb3a7ec82b4a1a8b3afeac204a3427~mv2.jpg/v1/fill/w_980,h_1307,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/IMG_7843_JPG.jpg",
   cafeCard: "https://static.wixstatic.com/media/71b7f4_013251a78b80426a84e3672e85a35f19~mv2.jpg/v1/fill/w_980,h_735,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/670645483_122239972652260722_5277033285121518052_n.jpg",
@@ -24,30 +25,36 @@ const IMAGES = {
   room04: "https://static.wixstatic.com/media/71b7f4_a5e0083ed4114becb98e6ffd99f6012d~mv2.jpg/v1/fill/w_980,h_735,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/IMG_5327_JPG.jpg",
   room05: "https://static.wixstatic.com/media/71b7f4_1b0e7272b861473a8aeef0e9a4ff9e09~mv2.jpg/v1/fill/w_980,h_1306,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/IMG_5325_JPG.jpg",
   contact: "https://static.wixstatic.com/media/71b7f4_3c01eb7879294ce0b4c351707e71d18a~mv2.jpg/v1/fill/w_980,h_1306,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/IMG_5321_JPG.jpg",
-  menu1: "https://static.wixstatic.com/media/71b7f4_1fd6925bb59247079b4621b524c23652~mv2.png/v1/fill/w_980,h_1307,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/71b7f4_1fd6925bb59247079b4621b524c23652~mv2.png",
-  menu2: "https://static.wixstatic.com/media/71b7f4_0f63fa53bd4c402182cee9918ecaf93a~mv2.png/v1/fill/w_980,h_1307,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/4.png",
-  menu3: "https://static.wixstatic.com/media/71b7f4_ec217819011a47118afff78ead8dd619~mv2.png/v1/fill/w_980,h_1307,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/1.png",
-  menu4: "https://static.wixstatic.com/media/71b7f4_bf598fd2be0841e4baa0247f6cd800d9~mv2.png/v1/fill/w_980,h_1307,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/3.png"
+  menu1: "https://static.wixstatic.com/media/71b7f4_1fd6925bb59247079b4621b524c23652~mv2.png/v1/fill/w_1400,h_1867,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/71b7f4_1fd6925bb59247079b4621b524c23652~mv2.png",
+  menu2: "https://static.wixstatic.com/media/71b7f4_0f63fa53bd4c402182cee9918ecaf93a~mv2.png/v1/fill/w_1400,h_1867,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/4.png",
+  menu3: "https://static.wixstatic.com/media/71b7f4_ec217819011a47118afff78ead8dd619~mv2.png/v1/fill/w_1400,h_1867,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/1.png",
+  menu4: "https://static.wixstatic.com/media/71b7f4_bf598fd2be0841e4baa0247f6cd800d9~mv2.png/v1/fill/w_1400,h_1867,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/3.png",
+  /* Larger renders of the same photographs: identical Wix transform
+     syntax, only the fill size changed (aspect kept). */
+  sunsetLg: "https://static.wixstatic.com/media/71b7f4_3c01eb7879294ce0b4c351707e71d18a~mv2.jpg/v1/fill/w_1920,h_2559,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/IMG_5321_JPG.jpg",
+  mansionLg: "https://static.wixstatic.com/media/71b7f4_c85afb32cc044040a693d9c52d0e0650~mv2.jpg/v1/fill/w_1600,h_1200,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/471194238_122167003658260722_8463410697979919459_n.jpg",
+  overviewLg: "https://static.wixstatic.com/media/71b7f4_07bad81d2027488f88fd6f7db9deef14~mv2.jpg/v1/fill/w_1600,h_1200,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/Sakornburi%20Resort%20Calm%20Overview.jpg",
+  cafeInteriorLg: "https://static.wixstatic.com/media/71b7f4_013251a78b80426a84e3672e85a35f19~mv2.jpg/v1/fill/w_1600,h_1200,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/670645483_122239972652260722_5277033285121518052_n.jpg"
 };
 
 /* Gallery: every real photograph with a known URL today.
    The 47 Wix gallery originals drop straight into this array
    ({src, alt} entries) when Oliver exports them from Wix Media Manager. */
 const GALLERY = [
-  { key: "hero",     alt: "Sakornburi, a lakeside retreat in Rayong" },
-  { key: "pools",    alt: "Infinity edge pools at Sakornburi" },
-  { key: "mansion",  alt: "The private pool mansion at Sakornburi" },
-  { key: "gardens",  alt: "Landscaped gardens at Sakornburi" },
-  { key: "cafe",     alt: "The artisanal cafe at Sakornburi" },
-  { key: "overview", alt: "Sakornburi resort overview, Dokkrai Reservoir" },
-  { key: "room02",   alt: "Room in the lakeview villa, ground floor" },
-  { key: "cafeCard", alt: "Coffee and Thai tea at the Sakornburi cafe" },
-  { key: "room03",   alt: "Room in the lakeview villa, second floor" },
-  { key: "suite",    alt: "Private suite in the house at Sakornburi" },
-  { key: "room05",   alt: "Villa bedroom for up to three guests" },
-  { key: "dormA",    alt: "Shared dormitory at Sakornburi" },
-  { key: "contact",  alt: "Inside the lakeview villa at Sakornburi" },
-  { key: "dormB",    alt: "Shared dormitory at Sakornburi" }
+  { key: "sunsetLg", alt: "Dokkrai Reservoir from the villa at Sakornburi", size: "wide" },
+  { key: "suite",    alt: "Private suite in the house at Sakornburi", size: "tall" },
+  { key: "mansionLg",alt: "The private pool mansion at Sakornburi", size: "wide" },
+  { key: "gardens",  alt: "Landscaped gardens at Sakornburi", size: "tall" },
+  { key: "cafeCard", alt: "Coffee and Thai tea at the Sakornburi cafe", size: "half" },
+  { key: "overview", alt: "Sakornburi resort overview, Dokkrai Reservoir", size: "half" },
+  { key: "room02",   alt: "Room in the lakeview villa, ground floor", size: "tall" },
+  { key: "room03",   alt: "Room in the lakeview villa, second floor", size: "tall" },
+  { key: "cafe",     alt: "The gardens at Sakornburi", size: "tall" },
+  { key: "hero",     alt: "The pools at Sakornburi", size: "half" },
+  { key: "room05",   alt: "Villa bedroom for up to three guests", size: "half" },
+  { key: "pools",    alt: "Sakornburi, Rayong", size: "std" },
+  { key: "dormA",    alt: "Shared dormitory at Sakornburi", size: "std" },
+  { key: "dormB",    alt: "Shared dormitory at Sakornburi", size: "std" }
 ];
 
 /* Accommodation. Airbnb URLs verified 13/12/2026 by clicking each Wix

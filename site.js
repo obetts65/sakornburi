@@ -56,7 +56,8 @@
     lb.classList.remove("zoomed");
     lbImg.src = items[idx].src; lbImg.alt = items[idx].alt || "";
     lbCap.textContent = items[idx].alt || "";
-    lbCount.textContent = (idx + 1) + " / " + items.length;
+    lbCount.textContent = items.length > 1 ? (idx + 1) + " / " + items.length : "";
+    $$("[data-d]", lb).forEach(b => b.style.display = items.length > 1 ? "" : "none");
     $(".lb-stage", lb).scrollTo(0, 0);
   };
   const open = (list, i) => { items = list; idx = i; lb.classList.add("open"); document.body.style.overflow = "hidden"; show(); };
@@ -93,28 +94,31 @@
   const stayList = $("#stay-list");
   if (stayList) {
     const tall = new Set(["02", "03", "05"]);
+    const dorm = new Set(["06", "07"]);
     stayList.innerHTML = STAYS.map((s, i) => `
-      <article class="stay-item ${i % 2 ? "flip" : ""} ${tall.has(s.id) ? "tall" : ""}" id="stay-${s.id}">
-        <figure class="ph reveal"><img src="${IMAGES[s.img]}" alt="${s.alt}" loading="lazy"></figure>
+      <article class="stay-item ${s.id === "01" ? "featured" : dorm.has(s.id) ? "dorm" : i % 2 ? "flip" : ""} ${tall.has(s.id) ? "tall" : ""}" id="stay-${s.id}">
+        <figure class="ph reveal"><img src="${s.id === "01" ? IMAGES.mansionLg : IMAGES[s.img]}" alt="${s.alt}" loading="lazy"></figure>
         <div class="reveal d1">
           <span class="num">— ${s.id}</span>
           <h2>${s.name}</h2>
-          <ul class="tags">${s.facts.map(f => `<li>${f}</li>`).join("")}</ul>
+          <p class="facts-line">${s.facts.join('<span aria-hidden="true"> · </span>')}</p>
           <p>${s.text}</p>
           <div class="stay-ctas">
-            <a class="btn line-btn" href="${LINE_URL}" target="_blank" rel="noopener"><span class="dot"></span>Book on LINE</a>
+            <a class="btn line-btn" href="${LINE_URL}" target="_blank" rel="noopener">Book on LINE</a>
             ${s.airbnb ? `<a class="btn airbnb-btn" href="${s.airbnb}" target="_blank" rel="noopener">View on Airbnb</a>` : ""}
           </div>
         </div>
       </article>`).join("");
-    bindGroup("#stay-list .ph");
+    /* each stay opens its own photograph only — no cycling into other listings */
+    $$("#stay-list .ph").forEach(el => { const i = $("img", el);
+      el.addEventListener("click", () => open([{ src: i.src, alt: i.alt }], 0)); });
   }
 
   /* ---------- gallery, from GALLERY ---------- */
   const gal = $("#masonry");
   if (gal) {
     gal.innerHTML = GALLERY.map(g =>
-      `<figure class="reveal"><img src="${g.src || IMAGES[g.key]}" alt="${g.alt}" loading="lazy"></figure>`).join("");
+      `<figure class="reveal ${g.size || "std"}"><img src="${g.src || IMAGES[g.key]}" alt="${g.alt}" loading="lazy"></figure>`).join("");
     bindGroup("#masonry figure");
   }
 
