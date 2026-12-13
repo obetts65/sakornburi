@@ -121,11 +121,39 @@
   const gal = $("#masonry");
   if (gal) {
     gal.innerHTML = GALLERY.map(g =>
-      `<figure class="${g.size || "std"}"><img src="${g.src || IMAGES[g.key]}" alt="" loading="lazy"></figure>`).join("");
+      `<figure class="${g.size || "std"}"><img src="${g.src || IMAGES[g.key]}" alt="" loading="lazy"><figcaption></figcaption></figure>`).join("");
     bindGroup("#masonry figure");
-    renderers.push(() => $$("#masonry img").forEach((img, i) => img.alt = t.galleryAlts[i] || ""));
+    renderers.push(() => $$("#masonry figure").forEach((f, i) => { $("img", f).alt = t.galleryAlts[i] || ""; $("figcaption", f).textContent = t.galleryAlts[i] || ""; }));
   }
-  bindGroup(".menu-card");
+  /* ---------- cafe menu: native text, switches with language ---------- */
+  const cafeMenu = $("#cafe-menu");
+  if (cafeMenu && typeof MENU !== "undefined") {
+    let menuTab = location.hash === "#kitchen" ? 1 : 0;
+    const renderMenu = () => {
+      const li = { th: 0, en: 1, zh: 2 }[lang] ?? 0;
+      const m = MENU[menuTab];
+      cafeMenu.innerHTML = `
+        <div class="menu-tabs" role="tablist">
+          ${MENU.map((x, i) => `<button type="button" role="tab" data-menu-tab="${i}"
+            aria-selected="${i === menuTab}">${x.title[lang] || x.title.th}</button>`).join("")}
+        </div>
+        <div class="menu-cols" role="tabpanel">
+          ${m.cats.map(c => `
+          <section class="menu-cat">
+            <h3>${c.name[lang] || c.name.th}</h3>
+            <ul>${c.items.map(it => `
+              <li><span class="mi-name">${it[li]}</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price">${it[3]}</span></li>`).join("")}
+            </ul>
+          </section>`).join("")}
+        </div>`;
+      $$("[data-menu-tab]", cafeMenu).forEach(b => b.addEventListener("click", () => {
+        menuTab = +b.dataset.menuTab;
+        history.replaceState(null, "", menuTab ? "#kitchen" : "#drinks");
+        renderMenu();
+      }));
+    };
+    renderers.push(renderMenu);
+  }
 
   /* ---------- language: Thai first, choice remembered ---------- */
   const apply = code => {

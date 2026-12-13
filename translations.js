@@ -34,7 +34,7 @@ th: {
     cafeLede: "คาเฟ่ติดแอร์บรรยากาศเงียบสงบ มีชา ชาไทย กาแฟ และรสชาติสไตล์เมดิเตอร์เรเนียน พร้อมร้านอาหารเมนูหลากหลายและพิซซ่าโฮมเมดแสนอร่อย",
     cafeText: "มุมพักผ่อนเงียบ ๆ ให้คุณได้หยุดพัก ทบทวนความคิด และดื่มด่ำกับวิวอ่างเก็บน้ำเบื้องล่าง",
     hours: "เวลาเปิดทำการ · ทุกวัน",
-    menus: "<em>เมนู</em>ของเรา", menusLang: "ภาษาไทยและอังกฤษ",
+    menus: "<em>เมนู</em>ของเรา", menusLang: "ราคาบาท",
     cafeMenus: "เมนูคาเฟ่", tapRead: "แตะเพื่ออ่าน",
     menu1: "เมนู 01", menu2: "เมนู 02", menu3: "เมนู 03", menu4: "เมนู 04",
     menuAlt1: "เมนูคาเฟ่สาครบุรี แผ่นที่ 1", menuAlt2: "เมนูคาเฟ่สาครบุรี แผ่นที่ 2",
@@ -129,7 +129,7 @@ en: {
     cafeLede: "A tranquil air-conditioned cafe: tea, Thai tea, coffee and Mediterranean-inspired flavours, alongside restaurants with diverse menus and delicious homemade pizza.",
     cafeText: "A quiet retreat where you can pause, reflect, and savour the views of the reservoir below.",
     hours: "Opening hours · every day",
-    menus: "The <em>menus</em>", menusLang: "Thai and English",
+    menus: "The <em>menus</em>", menusLang: "Prices in baht",
     cafeMenus: "Cafe menus", tapRead: "Tap to read",
     menu1: "Menu 01", menu2: "Menu 02", menu3: "Menu 03", menu4: "Menu 04",
     menuAlt1: "Sakornburi cafe menu, board 1", menuAlt2: "Sakornburi cafe menu, board 2",
@@ -224,7 +224,7 @@ zh: {
     cafeLede: "一间宁静的空调咖啡馆：茶、泰式茶、咖啡与地中海风味，另有菜单丰富的餐厅和美味的自制披萨。",
     cafeText: "一处安静的休憩之所，让您停下脚步、静心沉思，细赏下方水库的景色。",
     hours: "营业时间 · 每天",
-    menus: "我们的<em>菜单</em>", menusLang: "泰语与英语",
+    menus: "我们的<em>菜单</em>", menusLang: "价格以泰铢计",
     cafeMenus: "咖啡馆菜单", tapRead: "点击查看",
     menu1: "菜单 01", menu2: "菜单 02", menu3: "菜单 03", menu4: "菜单 04",
     menuAlt1: "Sakornburi 咖啡馆菜单，第 1 块", menuAlt2: "Sakornburi 咖啡馆菜单，第 2 块",
@@ -290,3 +290,165 @@ zh: {
   }
 }
 };
+
+/* Cafe menus, transcribed 13/12/2026 from Oliver's original Thai and
+   English boards (every item and price checked against both; prices
+   in baht, unchanged). One row per item — [Thai, English, Chinese,
+   price] — so the three languages can never drift apart. English and
+   Chinese were retranslated from the Thai: มะนาว is lime, not lemon;
+   the Sunrise has peach, the Sunset has rose (not durian); โทนิคกาแฟ
+   is coffee tonic; เคียวโฮ is Kyoho grape; กุ้งแม่น้ำ is river prawn;
+   ผัดพริกแกง is stir-fried with red curry paste. Rib-eye and beef
+   steak were on the English board only and are kept. */
+const MENU = [
+{ id: "drinks",
+  title: { th: "เครื่องดื่มและของหวาน", en: "Drinks & desserts", zh: "饮品与甜点" },
+  cats: [
+  { name: { th: "กาแฟ", en: "Coffee", zh: "咖啡" }, items: [
+    ["อเมริกาโน่ร้อน", "Hot americano", "热美式咖啡", "85"],
+    ["อเมริกาโน่เย็น", "Iced americano", "冰美式咖啡", "85"],
+    ["อเมริกาโน่น้ำผึ้งมะนาว", "Honey and lime americano", "蜂蜜青柠美式", "95"],
+    ["อเมริกาโน่มะพร้าว", "Coconut americano", "椰子美式", "85"],
+    ["อเมริกาโน่เสาวรส", "Passion fruit americano", "百香果美式", "85"],
+    ["อเมริกาโน่มะนาว", "Lime americano", "青柠美式", "85"],
+    ["เอสเพรสโซ่เย็น", "Iced espresso", "冰意式浓缩", "85"],
+    ["เอสเพรสโซ่ร้อน", "Hot espresso", "热意式浓缩", "75"],
+    ["มอคค่าเย็น", "Iced mocha", "冰摩卡", "95"],
+    ["มอคค่าร้อน", "Hot mocha", "热摩卡", "85"],
+    ["ลาเต้เย็น", "Iced latte", "冰拿铁", "95"],
+    ["ลาเต้ร้อน", "Hot latte", "热拿铁", "85"],
+    ["อเมริกาโน่น้ำส้ม", "Orange juice americano", "橙汁美式", "95"],
+    ["โกโก้เย็น", "Iced cocoa", "冰可可", "85"],
+    ["โกโก้ร้อน", "Hot cocoa", "热可可", "75"]
+  ]},
+  { name: { th: "ชา", en: "Tea", zh: "茶" }, items: [
+    ["ชาเขียวร้อน", "Hot green tea", "热绿茶", "75"],
+    ["ชาเขียวเย็น", "Iced green tea", "冰绿茶", "85"],
+    ["มัทฉะลาเต้", "Matcha latte", "抹茶拿铁", "85"],
+    ["ชาไทยเย็น", "Iced Thai tea", "冰泰式茶", "85"],
+    ["ชาไทยร้อน", "Hot Thai tea", "热泰式茶", "75"]
+  ]},
+  { name: { th: "เครื่องดื่มพิเศษ", en: "Speciality drinks", zh: "特调饮品" }, items: [
+    ["สาครบุรี ซันไรส์ (มะม่วง เสาวรส พีช)", "Sakornburi Sunrise (mango, passion fruit and peach)", "Sakornburi 日出（芒果、百香果与桃子）", "129"],
+    ["สาครบุรี ซันเซ็ต (แอปเปิ้ล เบอร์รี่รวม กุหลาบ)", "Sakornburi Sunset (apple, mixed berries and rose)", "Sakornburi 日落（苹果、综合莓果与玫瑰）", "129"],
+    ["ยูสุ สปาร์คกลิ้ง", "Yuzu sparkling", "柚子气泡饮", "129"],
+    ["โทนิคกาแฟ (กาแฟผสมน้ำส้ม)", "Coffee tonic (coffee with orange juice)", "汤力咖啡（咖啡配橙汁）", "129"],
+    ["อเมริกาโน่องุ่นเคียวโฮ", "Kyoho grape americano", "巨峰葡萄美式", "129"]
+  ]},
+  { name: { th: "โซดาและเครื่องดื่มอื่น ๆ", en: "Sodas & more", zh: "苏打与其他" }, items: [
+    ["น้ำแดงโซดา", "Red soda", "红糖浆苏打", "65"],
+    ["น้ำแดงมะนาวโซดา", "Red lime soda", "红糖浆青柠苏打", "75"],
+    ["บลูฮาวายโซดา", "Blue Hawaii soda", "蓝色夏威夷苏打", "75"],
+    ["ชาเขียวฮันนี่เลมอน", "Green tea with honey and lemon", "蜂蜜柠檬绿茶", "85"],
+    ["ชามะนาว", "Lime tea", "青柠茶", "85"],
+    ["ลิ้นจี่โซดา", "Lychee soda", "荔枝苏打", "85"],
+    ["ชาพีชโซดา", "Peach tea soda", "桃茶苏打", "85"],
+    ["ชาแอปเปิ้ลโซดา", "Apple tea soda", "苹果茶苏打", "85"],
+    ["สตรอว์เบอร์รี่โซดา", "Strawberry soda", "草莓苏打", "85"],
+    ["ชามะนาว (ชาดำเย็น)", "Lime tea (iced black tea)", "青柠茶（冰红茶）", "85"],
+    ["เสาวรสโซดา", "Passion fruit soda", "百香果苏打", "85"],
+    ["นมสด", "Fresh milk", "鲜奶", "85"],
+    ["นมสดสตรอว์เบอร์รี่", "Fresh strawberry milk", "草莓鲜奶", "85"],
+    ["นมชมพู", "Pink milk", "粉红奶", "85"],
+    ["น้ำส้ม", "Orange juice", "橙汁", "85"],
+    ["องุ่นเคียวโฮโซดา", "Kyoho grape soda", "巨峰葡萄苏打", "95"],
+    ["น้ำเปล่า", "Drinking water", "饮用水", "15"],
+    ["เป๊ปซี่แก้วกลาง", "Pepsi, medium glass", "百事可乐（中杯）", "30"],
+    ["เป๊ปซี่แก้วใหญ่", "Pepsi, large glass", "百事可乐（大杯）", "45"],
+    ["เบียร์สิงห์", "Singha beer", "胜狮啤酒", "70"],
+    ["น้ำแข็งแก้วเล็ก", "Small glass of ice", "小杯冰块", "5"],
+    ["น้ำแข็งแก้วใหญ่", "Large glass of ice", "大杯冰块", "30"]
+  ]},
+  { name: { th: "ของหวาน", en: "Desserts", zh: "甜点" }, items: [
+    ["ครัวซองต์ฝรั่งเศส", "French croissant", "法式可颂", "115"],
+    ["ทิมเบอร์ริง", "Timber ring", "Timber Ring 年轮酥", "139"],
+    ["ทิมเบอร์ริงช็อกโกแลต", "Chocolate timber ring", "巧克力 Timber Ring 年轮酥", "139"],
+    ["พุดดิ้งครัวซองต์", "Croissant pudding", "可颂布丁", "179"],
+    ["ช็อกโกแลตบราวนี่โรล", "Chocolate brownie roll", "巧克力布朗尼卷", "119"],
+    ["ครัวซองต์อัลมอนด์", "Almond croissant", "杏仁可颂", "149"],
+    ["ฮันนี่เฟรนช์โทสต์", "Honey French toast", "蜂蜜法式吐司", "209"],
+    ["ครัวซองต์ช็อกโกแลต", "Chocolate croissant", "巧克力可颂", "149"]
+  ]}
+  ]},
+{ id: "kitchen",
+  title: { th: "จากครัวของเรา", en: "The kitchen", zh: "厨房出品" },
+  cats: [
+  { name: { th: "อาหารทานเล่น", en: "Snacks & starters", zh: "小吃" }, items: [
+    ["เอบิโรล", "Ebi roll (shrimp roll)", "虾卷", "99"],
+    ["ชีสบอล", "Cheese balls", "芝士球", "79"],
+    ["ปีกไก่ทอดเกลือ", "Salt-fried chicken wings", "盐酥鸡翅", "79"],
+    ["ถุงทอง", "Thung thong (golden money bags)", "金钱袋（泰式炸云吞）", "99"],
+    ["ไก่ป๊อป", "Popcorn chicken", "鸡米花", "89"],
+    ["ทอดมันกุ้ง", "Thai shrimp cakes", "泰式虾饼", "169"],
+    ["เฟรนช์ฟรายส์ชีส", "Cheesy French fries", "芝士薯条", "89"]
+  ]},
+  { name: { th: "สลัด", en: "Salads", zh: "沙拉" }, items: [
+    ["สลัดผักออร์แกนิก (น้ำสลัดงา)", "Organic vegetable salad (sesame dressing)", "有机蔬菜沙拉（芝麻酱）", "99"],
+    ["สลัดผักและผลไม้ (น้ำสลัดครีม)", "Vegetable and fruit salad (cream dressing)", "蔬菜水果沙拉（奶油酱）", "129"],
+    ["สลัดทูน่าไข่ต้ม", "Tuna and boiled egg salad", "金枪鱼水煮蛋沙拉", "149"],
+    ["สลัดกุ้งทอดครีม", "Fried shrimp salad with cream dressing", "炸虾奶油沙拉", "189"]
+  ]},
+  { name: { th: "สเต็ก", en: "Steaks", zh: "扒类" }, items: [
+    ["สเต็กหมู", "Pork steak", "猪扒", "179"],
+    ["สเต็กไก่", "Chicken steak", "鸡扒", "159"],
+    ["สเต็กแซลมอน", "Salmon steak", "三文鱼扒", "259"],
+    ["สเต็กริบอาย", "Rib-eye steak", "肋眼牛排", "359"],
+    ["สเต็กเนื้อ", "Beef steak", "牛排", "359"]
+  ]},
+  { name: { th: "พาสต้า", en: "Pasta", zh: "意面" }, items: [
+    ["สปาเก็ตตี้ขี้เมา", "Kee mao spaghetti (spicy Thai-style)", "泰式香辣意面", "129"],
+    ["สปาเก็ตตี้เพสโต้", "Pesto spaghetti", "青酱意面", "169"],
+    ["สปาเก็ตตี้เพสโต้กุ้งแม่น้ำ", "River prawn pesto spaghetti", "河虾青酱意面", "189"],
+    ["สปาเก็ตตี้ซอสครีมกุ้ง", "Spaghetti with shrimp cream sauce", "奶油虾意面", "189"],
+    ["สปาเก็ตตี้ทะเลผัดเผ็ด", "Spicy seafood spaghetti", "香辣海鲜意面", "159"],
+    ["สปาเก็ตตี้คาโบนาร่า (ไข่ออนเซ็น)", "Carbonara spaghetti (onsen egg)", "培根奶油意面（温泉蛋）", "189"],
+    ["สปาเก็ตตี้พริกแห้งเบคอน", "Dried chilli and bacon spaghetti", "干辣椒培根意面", "159"],
+    ["สปาเก็ตตี้ซอสมะเขือเทศ", "Tomato sauce spaghetti", "番茄酱意面", "189"],
+    ["สปาเก็ตตี้พริกแห้งกุ้งสด", "Dried chilli and fresh shrimp spaghetti", "干辣椒鲜虾意面", "159"]
+  ]},
+  { name: { th: "พิซซ่า", en: "Pizza", zh: "披萨" }, items: [
+    ["พิซซ่ากุ้งและปูอัด", "Shrimp and crab stick pizza", "虾与蟹棒披萨", "279"],
+    ["พิซซ่า 2 หน้า", "Half-and-half pizza (two toppings)", "双拼披萨", "279"],
+    ["พิซซ่าฮาวายเอี้ยน", "Hawaiian pizza", "夏威夷披萨", "249"],
+    ["พิซซ่าเปปเปอโรนี", "Pepperoni pizza", "意式辣香肠披萨", "279"],
+    ["พิซซ่าคาร์โบนาร่า", "Carbonara pizza", "培根奶油披萨", "259"],
+    ["พิซซ่ามาการิต้า", "Margherita pizza", "玛格丽特披萨", "199"],
+    ["พิซซ่าผักโขม เบคอน ชีส", "Spinach, bacon and cheese pizza", "菠菜培根芝士披萨", "259"],
+    ["เพิ่มชีส", "Extra cheese", "额外芝士", "20"]
+  ]},
+  { name: { th: "อาหารไทย", en: "Thai food", zh: "泰式菜肴" }, items: [
+    ["ข้าวผัดหมู", "Pork fried rice", "猪肉炒饭", "90 / 180"],
+    ["ข้าวผัดไข่", "Egg fried rice", "鸡蛋炒饭", "90"],
+    ["ข้าวผัดกุ้ง", "Shrimp fried rice", "虾仁炒饭", "100 / 220"],
+    ["ข้าวผัดไส้กรอก", "Sausage fried rice", "香肠炒饭", "100"],
+    ["ข้าวผัดรวมมิตรจานใหญ่", "Large mixed fried rice", "大份什锦炒饭", "240"],
+    ["ผัดกะเพราไก่", "Pad kra pao chicken (holy basil stir-fry)", "泰式罗勒炒鸡", "110"],
+    ["ผัดกะเพรากุ้ง", "Pad kra pao shrimp", "泰式罗勒炒虾", "120"],
+    ["ผัดกะเพราไส้กรอก", "Pad kra pao sausage", "泰式罗勒炒香肠", "110"],
+    ["ผัดกะเพรารวมมิตร", "Pad kra pao mixed", "泰式罗勒什锦", "120"],
+    ["ผัดกะเพราหมูสับ", "Pad kra pao minced pork", "泰式罗勒炒猪肉末", "110"],
+    ["ผัดกะเพราเนื้อ", "Pad kra pao beef", "泰式罗勒炒牛肉", "130"],
+    ["ผัดกะเพราหมูกรอบ", "Pad kra pao crispy pork", "泰式罗勒炒脆皮猪肉", "120"],
+    ["ไข่เจียวหมูสับ", "Thai omelette with minced pork", "猪肉末泰式煎蛋", "80"],
+    ["ข้าวสวย", "Steamed rice", "米饭", "20"],
+    ["ไข่ดาว", "Fried egg", "煎蛋", "15"],
+    ["ไข่เจียว", "Thai omelette", "泰式煎蛋", "25"],
+    ["ผัดไทยกุ้งสด", "Pad Thai with fresh shrimp", "鲜虾泰式炒河粉", "139"],
+    ["ผัดไทยหมู", "Pad Thai with pork", "猪肉泰式炒河粉", "119"],
+    ["ผัดไทยกุ้งแม่น้ำ", "Pad Thai with river prawn", "河虾泰式炒河粉", "159"],
+    ["หมูสามชั้นน้ำปลา", "Fish-sauce pork belly", "鱼露五花肉", "189"],
+    ["ข้าวกุ้งกระเทียม", "Garlic shrimp with rice", "蒜香虾配饭", "139"],
+    ["ข้าวหมูกระเทียม", "Garlic pork with rice", "蒜香猪肉配饭", "90"],
+    ["ข้าวคลุกกะปิ", "Khao kluk kapi (shrimp-paste rice)", "虾酱拌饭", "159"],
+    ["ผัดพริกแกงทะเล", "Seafood stir-fried with red curry paste", "红咖喱酱炒海鲜", "120"],
+    ["ผัดพริกแกงหมู", "Pork stir-fried with red curry paste", "红咖喱酱炒猪肉", "90"],
+    ["โจ๊กไข่", "Rice porridge with egg", "鸡蛋粥", "80"],
+    ["ไข่กระทะ", "Khai kratha (Thai pan eggs)", "泰式锅煎蛋", "89"],
+    ["ต้มยำกุ้งน้ำใส", "Clear tom yum soup with shrimp", "清汤冬阴功虾", "200"],
+    ["กุ้งผัดกระเทียมพริกเกลือ", "Shrimp with garlic, chilli and salt", "蒜香椒盐虾", "250"],
+    ["ชุดหมูย่างจานใหญ่", "Large grilled pork set", "大份烤猪肉套餐", "490"],
+    ["ชุดกระทะ + เครื่องดื่ม", "Pan-egg set with a drink", "锅煎蛋套餐配饮品", "149"],
+    ["อาหารเช้าอเมริกัน", "American breakfast", "美式早餐", "200"]
+  ]}
+  ]}
+];
