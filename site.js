@@ -1,4 +1,4 @@
-/* Sakornburi — glass screens: language, menu, stay selector, lightbox.
+/* Sakornburi — screens: language, menu, stay selector, lightbox.
    Thai by default; the visitor's choice is remembered. Strings live
    in translations.js, image sources and links in assets.js. */
 (function () {
@@ -85,7 +85,8 @@
       const s = STAYS[i], c = t.stays[s.id], btns = $$(".stay-tab", tabs);
       btns.forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
       if (focus) btns[i].focus();
-      btns[i].scrollIntoView({ block: "nearest", inline: "nearest" });
+      /* keep the tab visible without scrolling the page */
+      tabs.scrollLeft = Math.max(0, btns[i].offsetLeft - tabs.offsetLeft - 16);
       history.replaceState(null, "", "#stay-" + s.id);
       detail.setAttribute("role", "tabpanel");
       detail.setAttribute("aria-labelledby", "tab-" + s.id);
@@ -93,13 +94,12 @@
         <article class="stay-detail" id="stay-${s.id}">
           <figure class="stay-photo"><img src="${s.id === "01" ? IMAGES.mansionLg : IMAGES[s.img]}" alt="${c.alt}"></figure>
           <div class="stay-tx">
-            <span class="num">— ${s.id} / 07</span>
             <h2>${c.name}</h2>
             <p class="facts-line">${c.facts.join('<span aria-hidden="true"> · </span>')}</p>
             <p>${c.text}</p>
             <div class="stay-ctas">
               <a class="btn btn-ivory" href="${LINE_URL}" target="_blank" rel="noopener">${t.ui.bookLine}</a>
-              ${s.airbnb ? `<a class="btn btn-glass" href="${s.airbnb}" target="_blank" rel="noopener">${t.ui.viewAirbnb}</a>` : ""}
+              ${s.airbnb ? `<a class="btn btn-outline" href="${s.airbnb}" target="_blank" rel="noopener">${t.ui.viewAirbnb}</a>` : ""}
             </div>
           </div>
         </article>`;
