@@ -63,17 +63,32 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45de
 .hero .bg,.band .bg{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform}
 .hero .bg{animation:kenburns 24s var(--ease) both}
 @keyframes kenburns{from{transform:scale(1.09)}to{transform:scale(1.0)}}
-.hero::after,.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,12,.66),rgba(8,16,12,.28) 22%,rgba(8,16,12,0) 42%,rgba(8,16,12,.18) 62%,rgba(7,14,10,.86))}
+.hero::after,.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,12,.68),rgba(8,16,12,.30) 22%,rgba(8,16,12,.06) 42%,rgba(8,16,12,.38) 62%,rgba(7,14,10,.90))}
+/* Sunset hero: a soft dark pool behind the copy so the sun keeps the
+   sky, while the railing and chair melt into the lower scrim. */
+.home-hero::after{background:
+  radial-gradient(ellipse 68% 54% at 50% 76%,rgba(7,14,10,.68),rgba(7,14,10,.40) 54%,rgba(7,14,10,0) 79%),
+  linear-gradient(180deg,rgba(8,16,12,.68),rgba(8,16,12,.26) 24%,rgba(8,16,12,.04) 42%,rgba(8,16,12,.48) 64%,rgba(7,14,10,.94))}
 .hero-inner{position:relative;z-index:2;width:100%;padding:0 var(--pad) clamp(56px,9vh,104px);max-width:1560px;margin:0 auto}
-.hero .eyebrow,.band .eyebrow,.water .eyebrow{color:var(--brass2)}
-.hero .eyebrow::before,.water .eyebrow::before{background:var(--brass2)}
-.hero .eyebrow::after{content:"";display:inline-block;width:38px;height:1px;background:var(--brass2);vertical-align:middle;margin-left:16px}
+.home-hero .hero-inner{padding-bottom:clamp(38px,5.5vh,60px)}
+.water .eyebrow{color:var(--brass2)}
+/* Eyebrows over photographs sit on their own fine dark glass, so
+   they stay legible against sun, white walls and cafe clutter alike. */
+.hero .eyebrow,.band .eyebrow{display:table;color:#fff;background:rgba(7,15,11,.68);
+  border:1px solid rgba(245,239,228,.30);border-radius:999px;padding:7px 19px;
+  -webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
+  text-shadow:0 1px 8px rgba(7,14,10,.5)}
+.hero .eyebrow{margin:0 auto}
+.hero .eyebrow::before,.band .eyebrow::before,.water .eyebrow::before{background:var(--brass2)}
+.hero .eyebrow::before,.band .eyebrow::before{width:22px;margin-right:12px}
+.hero .eyebrow::after{content:"";display:inline-block;width:22px;height:1px;background:var(--brass2);vertical-align:middle;margin-left:12px}
 .hero .bg.sunset{object-position:50% 40%}
-.hero h1{font-size:clamp(42px,10.5vw,156px);text-shadow:0 2px 34px rgba(7,14,10,.45);letter-spacing:.045em;text-transform:uppercase;font-weight:500;margin:14px 0 6px}
+.hero h1{font-size:clamp(42px,10.5vw,156px);text-shadow:0 2px 34px rgba(7,14,10,.55);letter-spacing:.045em;text-transform:uppercase;font-weight:500;margin:18px 0 6px}
 .hero h1 em,.serif-i{font-style:italic;text-transform:none;letter-spacing:0;font-weight:400}
-.hero .sub{font-family:var(--serif);font-style:italic;font-size:clamp(22px,3vw,36px);color:#efe6d3}
+.hero .sub{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(22px,3vw,36px);color:#fff;
+  text-shadow:0 1px 3px rgba(7,14,10,.8),0 2px 24px rgba(7,14,10,.7)}
 .hero-rule{display:block;width:72px;height:1px;background:rgba(227,197,141,.9);margin:30px auto 0}
-.hero-copy{max-width:58ch;margin:24px auto 0;color:#fff;font-size:17px;text-shadow:0 1px 14px rgba(7,14,10,.6)}
+.hero-copy{max-width:58ch;margin:24px auto 0;color:#fff;font-size:17px;text-shadow:0 1px 3px rgba(7,14,10,.8),0 1px 18px rgba(7,14,10,.7)}
 .hero-row{display:flex;justify-content:center;margin-top:34px}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
 .scroll-cue{position:absolute;right:var(--pad);bottom:0;z-index:2;width:1px;height:88px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.8));overflow:visible}
@@ -113,8 +128,13 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45de
 .band p{max-width:50ch;color:#fff;text-shadow:0 1px 14px rgba(7,14,10,.55)}
 .band .btn{margin-top:36px}
 .water{background:var(--pine);color:var(--ivory);text-align:center}
-.water .band-inner{padding:clamp(72px,8vw,116px) var(--pad)}
-.water h2{font-size:clamp(42px,6vw,84px);margin:22px auto 20px;max-width:16ch;color:#fff}
+.water .band-inner{padding:clamp(40px,4.5vw,60px) var(--pad)}
+.water .band-inner::before,.water .band-inner::after{content:"";display:block;width:min(760px,100%);height:4px;
+  border-top:1px solid rgba(227,197,141,.48);border-bottom:1px solid rgba(227,197,141,.22);margin:0 auto}
+.water .band-inner::before{margin-bottom:28px}
+.water .band-inner::after{margin-top:30px}
+.water-mark{width:40px;height:40px;font-size:20px;margin:0 auto 16px;color:var(--brass2)}
+.water h2{font-size:clamp(36px,4.6vw,64px);margin:16px auto 14px;max-width:24ch;color:#fff}
 .water p{max-width:54ch;margin:0 auto;color:rgba(245,239,228,.92)}
 .water .eyebrow::after{content:"";display:inline-block;width:38px;height:1px;background:var(--brass2);vertical-align:middle;margin-left:16px}
 
@@ -207,10 +227,15 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45de
 .lb-close{position:absolute;top:20px;right:22px;z-index:2}
 
 /* ---------- contact / footer ---------- */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;min-height:72svh}
-.contact-grid .tx{padding:clamp(70px,9vw,140px) clamp(28px,6vw,104px);display:flex;flex-direction:column;justify-content:center}
+/* The map runs full width below, exactly as on the Cafe page: the
+   same embed in a half-width column framed the inland roads instead. */
+.contact-grid .tx{max-width:1560px;margin:0 auto;padding:clamp(64px,7vw,104px) var(--pad);display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(280px,.72fr);column-gap:clamp(48px,7vw,120px);align-items:center}
+.contact-grid .tx>*{grid-column:1}
+.contact-grid .btn{justify-self:start}
 .contact-grid h2{font-size:clamp(42px,5vw,72px);margin:20px 0 22px}
-.addr{margin-top:44px;padding-top:30px;border-top:1px solid rgba(19,35,27,.14);color:#2b382f;font-size:16px}
+.contact-grid .addr{grid-column:2;grid-row:1/span 4;padding:8px 0 8px clamp(32px,4vw,64px);
+  border-left:1px solid rgba(19,35,27,.14);color:#2b382f;font-size:16px}
 .addr b{color:var(--ink);font-weight:500}
 footer{background:var(--pine);color:var(--ivory);padding:clamp(70px,9vw,120px) var(--pad) 40px}
 .foot-top{display:flex;justify-content:space-between;gap:50px;flex-wrap:wrap;max-width:1400px;margin:0 auto}
@@ -227,9 +252,11 @@ footer .big em{color:var(--brass2)}
 
 
 /* ---------- motion ---------- */
-.reveal{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+/* A settle, not a fade from nothing: copy is fully readable at
+   every point, even before the observer fires. */
+.reveal{opacity:.74;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .reveal.in{opacity:1;transform:none}
-.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}
+.reveal.d1{transition-delay:.06s}.reveal.d2{transition-delay:.12s}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none} html{scroll-behavior:auto}
@@ -243,7 +270,9 @@ footer .big em{color:var(--brass2)}
   .exp-c{grid-column:1/13}
   .facts .wrap{grid-template-columns:repeat(2,1fr)}
   .fact{padding:32px 20px 34px}.fact:nth-child(odd){border-left:0;padding-left:0}
-  .split,.contact-grid{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .contact-grid .tx{grid-template-columns:1fr}
+  .contact-grid .addr{grid-column:1;grid-row:auto;margin-top:44px;padding:30px 0 0;border-left:0;border-top:1px solid rgba(19,35,27,.14)}
   .split .ph{aspect-ratio:4/3;min-height:0}
   .stay-item{grid-template-columns:1fr;gap:30px}
   .stay-item.flip .ph{order:0}
@@ -255,8 +284,11 @@ footer .big em{color:var(--brass2)}
   .eyebrow{letter-spacing:.24em;font-size:10.5px}
   .eyebrow::before{width:20px;margin-right:10px}
   .hero .eyebrow::after,.water .eyebrow::after{width:20px;margin-left:10px}
+  .hero .eyebrow,.band .eyebrow{padding:6px 14px}
+  .hero .eyebrow::before,.band .eyebrow::before{width:14px;margin-right:8px}
+  .hero .eyebrow::after{width:14px;margin-left:8px}
   .brand b{font-size:19px;letter-spacing:.12em}.monogram{width:42px;height:42px;font-size:21px}
-  .hero-inner{padding-bottom:96px}
+  .hero-inner,.home-hero .hero-inner{padding-bottom:96px}
   .hero-ctas .btn{flex:1;justify-content:center;padding:16px 14px}
   .intro-grid{grid-template-columns:1fr}
   .exp-a,.exp-b,.exp-c{grid-column:1/13;margin-top:0}
