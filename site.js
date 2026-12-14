@@ -12,6 +12,13 @@
   let t = I18N[lang];
   const renderers = [];   /* dynamic sections re-render on switch */
 
+  /* transparent over the photograph at the top; a light frosted
+     ground only once a bone sheet scrolls beneath the header */
+  const paintHeader = () =>
+    document.body.classList.toggle("header-scrolled", scrollY > 24);
+  addEventListener("scroll", paintHeader, { passive: true });
+  paintHeader();
+
   const burger = $(".burger"), menu = $(".menu");
   if (burger && menu) burger.addEventListener("click", () => {
     const open = menu.classList.toggle("open");

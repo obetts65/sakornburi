@@ -766,3 +766,83 @@ address span{color:var(--muted)}
 .panel .estate-cols h2{color:var(--pine)}
 .panel .textlink{color:var(--gold-ink)}
 .page-head h1 em{color:var(--bone)}
+
+/* ---------- subtle header, 13/12/2026 ----------
+   No solid slab over the photography. At the top of a page the
+   header is simply fine off-white type, the deer and hairlines,
+   held readable by a soft gradient in the photograph itself.
+   Once a bone sheet scrolls underneath it, site.js gives the
+   header a light frosted ground and ink type, so the controls
+   never disappear. Language and menu targets stay 44px tall. */
+.bg-scrim::before{content:"";position:absolute;inset:0 0 auto;height:152px;
+  background:linear-gradient(180deg,rgba(9,20,15,.38),rgba(9,20,15,.16) 55%,rgba(9,20,15,0))}
+.nav{top:8px;left:16px;right:16px;gap:18px;padding:6px 8px;border-radius:8px;
+  background:transparent;background-image:none;border:1px solid transparent;
+  box-shadow:none;color:var(--bone);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  transition:background-color .3s,border-color .3s,box-shadow .3s,color .3s}
+.nav :is(.brand-tx b,.brand-tx small,nav a,.lang-switch button,.btn){
+  text-shadow:0 1px 10px rgba(8,18,13,.58),0 1px 2px rgba(8,18,13,.48)}
+.nav .brand{gap:10px;min-height:44px}
+.nav .brand-logo{width:38px;height:38px;border:1px solid rgba(243,242,234,.58);
+  box-shadow:0 4px 16px rgba(8,18,13,.24)}
+.nav .brand-tx b{color:var(--bone)}
+.nav .brand-tx small{color:rgba(243,242,234,.78)}
+.nav nav{gap:2px}
+.nav nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;
+  color:rgba(243,242,234,.84);border-radius:0}
+.nav nav a:hover{background:transparent;color:var(--bone)}
+.nav nav a[aria-current]{background:transparent;color:var(--bone);
+  box-shadow:inset 0 -1px 0 #e8c887}
+.nav .lang-switch{gap:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.nav .lang-switch button{position:relative;min-width:42px;min-height:44px;padding:0 8px;
+  color:rgba(243,242,234,.74);background:transparent;border-radius:0;font-size:12.5px}
+.nav .lang-switch button+button::before{content:"";position:absolute;left:0;top:50%;
+  width:1px;height:16px;transform:translateY(-50%);background:rgba(243,242,234,.3)}
+.nav .lang-switch button:hover{color:var(--bone);background:transparent}
+.nav .lang-switch button.on{background:transparent;color:var(--bone);box-shadow:none;
+  text-decoration:underline 1px #e8c887;text-underline-offset:7px}
+.nav .burger{width:44px;height:44px;flex:none;background:transparent;border:0;border-radius:0}
+.nav .burger span{width:20px;height:1px;background:var(--bone);
+  filter:drop-shadow(0 1px 4px rgba(8,18,13,.65))}
+.nav .btn{min-height:44px;padding:0 18px;color:var(--bone);
+  border-color:rgba(243,242,234,.58);background:transparent}
+.nav .btn:hover{background:var(--bone);color:var(--pine);text-shadow:none}
+.nav :focus-visible{outline-color:var(--bone)}
+.menu{inset:72px 16px auto;box-shadow:0 14px 42px rgba(19,35,27,.16)}
+
+/* scrolled: the lightest possible frosted ground, ink controls,
+   still no boxy language block or menu button */
+body.header-scrolled .nav{background:rgba(243,242,234,.9);
+  border-color:rgba(217,214,201,.85);box-shadow:0 8px 28px rgba(19,35,27,.11);
+  color:var(--ink);-webkit-backdrop-filter:blur(14px) saturate(120%);
+  backdrop-filter:blur(14px) saturate(120%)}
+body.header-scrolled .nav :is(.brand-tx b,.brand-tx small,nav a,.lang-switch button,.btn){text-shadow:none}
+body.header-scrolled .nav .brand-logo{border-color:var(--hairline);box-shadow:none}
+body.header-scrolled .nav .brand-tx b{color:var(--ink)}
+body.header-scrolled .nav .brand-tx small{color:var(--olive)}
+body.header-scrolled .nav nav a{color:var(--muted)}
+body.header-scrolled .nav nav a:hover{color:var(--pine)}
+body.header-scrolled .nav nav a[aria-current]{color:var(--pine);box-shadow:inset 0 -1px 0 var(--gold-deep)}
+body.header-scrolled .nav .lang-switch button{color:var(--muted)}
+body.header-scrolled .nav .lang-switch button+button::before{background:var(--hairline)}
+body.header-scrolled .nav .lang-switch button:hover{color:var(--pine)}
+body.header-scrolled .nav .lang-switch button.on{color:var(--pine);
+  text-decoration-color:var(--gold-deep)}
+body.header-scrolled .nav .burger span{background:var(--ink);filter:none}
+body.header-scrolled .nav .btn{color:var(--pine);border-color:var(--pine)}
+body.header-scrolled .nav .btn:hover{background:var(--pine);color:var(--bone)}
+body.header-scrolled .nav :focus-visible{outline-color:var(--gold-ink)}
+
+@media (max-width:430px){
+  .nav{top:6px;left:10px;right:10px;gap:4px;padding:4px 2px}
+  .nav .brand{gap:8px}
+  .nav .brand-logo{width:34px;height:34px}
+  .nav .lang-switch button{min-width:38px;padding:0 6px;font-size:12px}
+  .menu{inset:64px 10px auto}
+}
+@media (max-width:365px){
+  .nav{gap:2px}
+  .nav .brand-logo{width:33px;height:33px}
+  .nav .lang-switch button{min-width:36px;padding:0 5px}
+}
