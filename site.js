@@ -97,7 +97,7 @@
           <div class="stay-tx">
             <span class="num">— ${s.id} / 07</span>
             <h2>${c.name}</h2>
-            <p class="facts-line">${c.facts.join('<span aria-hidden="true"> · </span>')}</p>
+            <ul class="facts-line">${c.facts.map(f => `<li>${f}</li>`).join("")}</ul>
             <p>${c.text}</p>
             <div class="stay-ctas">
               <a class="btn btn-ivory" href="${LINE_URL}" target="_blank" rel="noopener">${t.ui.bookLine}</a>
