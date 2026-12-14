@@ -96,7 +96,6 @@ footer{display:flex;justify-content:space-between;gap:14px;max-width:1280px;widt
   margin-top:12px;text-shadow:0 3px 44px rgba(4,12,8,.6)}
 .hero-copy .sub{font-family:var(--serif);font-style:italic;font-size:clamp(21px,2.6vw,30px);color:#fff;
   text-shadow:0 1px 18px rgba(4,12,8,.85)}
-.hero-copy .lede{margin:12px auto 0;max-width:560px;font-size:15.5px;color:#fff;text-shadow:0 1px 14px rgba(4,12,8,.9)}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .tile{position:relative;height:clamp(158px,24vh,214px);border-radius:var(--r);overflow:hidden;transition:transform .35s}
 .tile:hover{transform:translateY(-4px)}
@@ -233,7 +232,6 @@ address span{line-height:1.7;color:var(--ivory-2);font-size:14.5px}
   .home{gap:16px;padding-top:86px}
   .crest{width:clamp(58px,8.8svh,74px);padding:5px;margin-bottom:9px}
   .hero-copy h1{font-size:clamp(42px,12vw,64px);margin-top:9px}
-  .hero-copy .lede{font-size:14px;padding:0 8px;margin-top:8px}
   .tiles{grid-template-columns:1fr 1fr;gap:10px}
   .tile{height:clamp(106px,15.5svh,136px)}
   .tile-tx{padding:9px 13px;left:7px;right:7px;bottom:7px}
@@ -345,7 +343,6 @@ html[data-lang="th"] .home,html[data-lang="zh"] .home{gap:clamp(16px,3vh,32px)}
 html[data-lang="th"] .crest{width:clamp(78px,11.5svh,106px);margin-bottom:11px}
 html[data-lang="zh"] .crest{width:clamp(82px,12svh,110px)}
 html[data-lang="th"] .hero-copy h1{margin-top:6px}
-html[data-lang="th"] .hero-copy .lede{margin-top:6px}
 html[data-lang="th"] .tile{height:clamp(144px,21.5vh,198px)}
 html[data-lang="zh"] .tile{height:clamp(150px,22.5vh,204px)}
 @media (max-width:640px){
